@@ -7,7 +7,7 @@ import 'firebase/compat/storage';
 
 const PROJECT_ID = 'demo-bookbriefs-rules';
 let testEnv;
-const adminContext = () => testEnv.authenticatedContext('admin-user', { email: 'belhalyt01@proton.me' });
+const adminContext = () => testEnv.authenticatedContext('ME2iHxeBWgcSTpc1HKwKbSCrQ7t2', { email: 'belhalyt01@proton.me' });
 const authContext = () => testEnv.authenticatedContext('reader', { email: 'reader@example.com' });
 const upload = (context, path = 'news/story/lead.jpg', contentType = 'image/jpeg', bytes = new Uint8Array(5)) =>
   context.storage().ref(path).put(bytes, { contentType });
@@ -39,11 +39,24 @@ describe('News Storage security rules', () => {
     }
   });
 
-  it('accepts JPEG, PNG, and WebP up to exactly 5 MiB for either admin identity', async () => {
+  it('accepts JPEG, PNG, and WebP up to exactly 5 MiB for the configured UID with or without email', async () => {
     for (const type of ['jpeg', 'png', 'webp']) {
       await assertSucceeds(upload(adminContext(), `news/story/lead.${type}`, `image/${type}`));
     }
     await assertSucceeds(upload(testEnv.authenticatedContext('ME2iHxeBWgcSTpc1HKwKbSCrQ7t2'), 'news/story/limit.jpg', 'image/jpeg', new Uint8Array(5 * 1024 * 1024)));
+  });
+
+  it('rejects email-only administrative media access regardless of verification', async () => {
+    await assertSucceeds(upload(adminContext()));
+    for (const verified of [undefined, false, true]) {
+      const claims = { email: 'belhalyt01@proton.me' };
+      if (verified !== undefined) claims.email_verified = verified;
+      const context = testEnv.authenticatedContext('email-impostor', claims);
+      await assertFails(upload(context, 'news/story/forged.jpg'));
+      await assertFails(upload(context));
+      await assertFails(context.storage().ref('news/story/lead.jpg').getMetadata());
+      await assertFails(context.storage().ref('news/story/lead.jpg').delete());
+    }
   });
 
   it('rejects oversized and unsupported admin creates and updates', async () => {

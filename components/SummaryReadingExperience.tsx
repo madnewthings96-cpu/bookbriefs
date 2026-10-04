@@ -28,6 +28,8 @@ import SummaryLanguageSwitch from './SummaryLanguageSwitch';
 import ArabicSummaryReferences from './ArabicSummaryReferences';
 import { arabicBookSummaries, type SummaryLanguage } from '../translations/arabicBookSummaries';
 import { arabicCategoryNames } from '../utils/bookLocales';
+import { trackEvent } from '../utils/analytics';
+import { useReaderAnalytics } from '../hooks/useReaderAnalytics';
 import {
   extractSummarySections,
   getSummaryLandmark,
@@ -83,6 +85,7 @@ const SummaryReadingExperience: React.FC<SummaryReadingExperienceProps> = ({
   surface = 'public',
   language = 'en',
 }) => {
+  useReaderAnalytics(book.id, language, surface);
   const isArabic = language === 'ar';
   const label = (key: string, fallback: string) => {
     const value = t(key);
@@ -149,10 +152,12 @@ const SummaryReadingExperience: React.FC<SummaryReadingExperienceProps> = ({
     try {
       if (navigator.share) {
         await navigator.share(shareData);
+        trackEvent('share', { method: 'native', content_type: 'book_summary', content_id: book.id, content_language: language, surface });
         return;
       }
 
       await navigator.clipboard.writeText(shareData.url);
+      trackEvent('share', { method: 'copy_link', content_type: 'book_summary', content_id: book.id, content_language: language, surface });
     } catch (error) {
       console.error('Unable to share summary:', error);
     }
@@ -171,6 +176,7 @@ const SummaryReadingExperience: React.FC<SummaryReadingExperienceProps> = ({
           <a
             key={`${item.id}-${item.label}`}
             href={`#${item.id}`}
+            data-analytics-name={`section_${item.id}`}
             aria-current={isActive ? 'location' : undefined}
             onClick={() => setActiveSectionId(item.id)}
             className={
@@ -194,7 +200,7 @@ const SummaryReadingExperience: React.FC<SummaryReadingExperienceProps> = ({
   );
 
   return (
-    <div className="summary-redesign -mt-8 bg-[#F4F0E7] text-[#10291F]" lang={language} dir={isArabic ? 'rtl' : 'ltr'}>
+    <div data-analytics-area="reader" data-analytics-content-id={book.id} className="summary-redesign -mt-8 bg-[#F4F0E7] text-[#10291F]" lang={language} dir={isArabic ? 'rtl' : 'ltr'}>
       <section className="relative overflow-hidden border-b border-[#304529]/8 bg-[#FBF8F1] px-4 pb-8 pt-6 sm:px-6 sm:pb-10 lg:px-8 lg:pb-12">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_16%_8%,rgba(196,149,82,0.14),transparent_27%),radial-gradient(circle_at_82%_44%,rgba(74,103,65,0.10),transparent_30%)]" />
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[26px] border border-[#304529]/10 bg-[#FFFDF8]/88 p-5 shadow-[0_22px_65px_rgba(31,54,43,0.09)] sm:p-7 md:p-8 lg:rounded-[34px] lg:p-10">
@@ -277,6 +283,7 @@ const SummaryReadingExperience: React.FC<SummaryReadingExperienceProps> = ({
                 <button
                   type="button"
                   onClick={onDownloadPdf}
+                  data-analytics-name={isArabic ? 'print_summary' : 'download_pdf'}
                   className={`${actionButtonClass} bg-gradient-to-r from-[#304529] to-[#4A6741] text-white shadow-[0_12px_26px_rgba(48,69,41,0.23)] hover:-translate-y-0.5 hover:shadow-[0_16px_32px_rgba(48,69,41,0.3)]`}
                 >
                   <Download aria-hidden="true" className="h-[18px] w-[18px]" />
@@ -285,6 +292,7 @@ const SummaryReadingExperience: React.FC<SummaryReadingExperienceProps> = ({
                 <button
                   type="button"
                   onClick={isAuthenticated ? onAddNote : onRequireSignUp}
+                  data-analytics-name="add_note"
                   className={`${actionButtonClass} border border-[#304529]/12 bg-white text-[#18372B] shadow-sm hover:-translate-y-0.5 hover:border-[#304529]/22 hover:shadow-md`}
                 >
                   <PenLine aria-hidden="true" className="h-[18px] w-[18px]" />
@@ -293,6 +301,7 @@ const SummaryReadingExperience: React.FC<SummaryReadingExperienceProps> = ({
                 <button
                   type="button"
                   onClick={handleShare}
+                  data-analytics-name="share_summary"
                   className={`${actionButtonClass} border border-[#304529]/12 bg-white text-[#18372B] shadow-sm hover:-translate-y-0.5 hover:border-[#304529]/22 hover:shadow-md`}
                 >
                   <Share2 aria-hidden="true" className="h-[18px] w-[18px]" />
@@ -405,6 +414,7 @@ const SummaryReadingExperience: React.FC<SummaryReadingExperienceProps> = ({
 
             <article
               id="detailed-summary"
+              data-analytics-reading-content
               className="scroll-mt-32 overflow-hidden rounded-[28px] border border-[#304529]/10 bg-[#FFFDF8] shadow-[0_22px_60px_rgba(16,41,31,0.09)]"
             >
               <header className="border-b border-[#304529]/8 bg-[linear-gradient(135deg,#FFFDF8,#F1F0E7)] px-5 py-6 sm:px-8 sm:py-7">
@@ -491,7 +501,7 @@ const SummaryReadingExperience: React.FC<SummaryReadingExperienceProps> = ({
               </section>
             )}
 
-            <section className="summary-notes-panel">
+            <section data-analytics-ignore data-clarity-mask="true" className="summary-notes-panel">
               <NotesAndHighlightsPanel bookId={bookId} />
             </section>
 
@@ -509,6 +519,7 @@ const SummaryReadingExperience: React.FC<SummaryReadingExperienceProps> = ({
               </div>
               <a
                 href="https://ko-fi.com/ta7leel"
+                data-analytics-area="reader_support"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="relative mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#304529] px-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-[#253A20] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C49552]"

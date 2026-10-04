@@ -19,6 +19,22 @@ The database now has comprehensive security rules:
 - **Protected Collections**: favorites, notes, highlights, reading_challenges, user_progress
 - **Default Deny**: All other collections are denied by default
 
+Administrator authorization is bound to the configured Firebase UID in both
+Firestore and Storage rules. An email address, verified or unverified, does not
+grant administrator privileges. Client administrator navigation uses the same UID.
+
+Community messages start with no reactions and a zero reply count. Regular users
+cannot reassign authorship, alter another user's reactions, or write reply counts.
+Malformed legacy reaction state must be repaired by an administrator.
+
+News article bodies, excerpts, article metadata and article sitemap entries are
+not exported into static deployments. The news index contains only a generic
+introduction; the app loads current published records from Firebase. The prerender
+step removes old news snapshots, and Netlify forces article routes through the app.
+This also removes article HTML/social previews before JavaScript. Deploy the updated
+site and both rules files to activate these protections. Already downloaded copies
+or historical deployment URLs cannot be recalled by an article's unpublish action.
+
 **To Deploy Rules to Firebase:**
 ```bash
 # Install Firebase CLI if not already installed

@@ -10,6 +10,7 @@ import type { Book } from '../types';
 import { CATEGORY_HUBS, SITE_URL, canonicalRoutePath } from '../utils/seoConfig';
 import { getBookSummaryHref, type ReadingSurface } from '../components/readingRouteModel';
 import { arabicBookSummaries } from '../translations/arabicBookSummaries';
+import { trackEvent } from '../utils/analytics';
 import './SummariesPage.css';
 
 const starterBookIds = ['atomic-habits', 'the-psychology-of-money', 'rich-dad-poor-dad', 'thinking-fast-and-slow', 'trading-in-the-zone'];
@@ -106,6 +107,15 @@ const SummariesPage: React.FC<SummariesPageProps> = ({ surface = 'public' }) => 
     });
   }, [library, searchQuery, selectedGenre, selectedAuthor, selectedRating, sortOrder]);
 
+  useEffect(() => {
+    const query = searchQuery.trim();
+    if (!query || loading || error) return;
+    const timer = window.setTimeout(() => {
+      trackEvent('library_search', { search_length: query.length, result_count: filteredBooks.length, surface });
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [searchQuery, filteredBooks.length, loading, error, surface]);
+
   const clearFilters = () => {
     setSearchQuery('');
     setSelectedGenre('');
@@ -146,7 +156,7 @@ const SummariesPage: React.FC<SummariesPageProps> = ({ surface = 'public' }) => 
             ) : <div className="library-feature-placeholder"><BookOpen aria-hidden="true" /><p>{loading ? 'Finding your next good read…' : 'A new perspective is a book away.'}</p></div>}
           </section>
 
-          <section id="summaries-library" className="library-browse" aria-labelledby="browse-heading">
+          <section id="summaries-library" data-analytics-area="library" className="library-browse" aria-labelledby="browse-heading">
             <div className="library-section-heading">
               <div><p className="library-eyebrow">FOLLOW YOUR CURIOSITY</p><h2 id="browse-heading">Explore the collection<span>.</span></h2></div>
               <p>One book. A few minutes. Something that stays.</p>
@@ -158,12 +168,12 @@ const SummariesPage: React.FC<SummariesPageProps> = ({ surface = 'public' }) => 
                 <input id="summary-search" type="search" placeholder="Search by title, author, or idea…" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} />
                 {searchQuery && <button type="button" onClick={() => setSearchQuery('')} aria-label="Clear search"><X aria-hidden="true" /></button>}
               </div>
-              <button type="button" className={'library-filter-toggle' + (showFilters ? ' is-active' : '')} aria-expanded={showFilters} aria-controls="library-advanced-filters" onClick={() => setShowFilters(!showFilters)}><SlidersHorizontal aria-hidden="true" />Filters{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
+              <button type="button" data-analytics-name="toggle_filters" className={'library-filter-toggle' + (showFilters ? ' is-active' : '')} aria-expanded={showFilters} aria-controls="library-advanced-filters" onClick={() => setShowFilters(!showFilters)}><SlidersHorizontal aria-hidden="true" />Filters{activeFilterCount > 0 && <span>{activeFilterCount}</span>}</button>
             </div>
             <div className="library-topics" role="group" aria-label="Filter by topic">
-              <button type="button" aria-pressed={!selectedGenre} onClick={() => setSelectedGenre('')}>All books<span>{books.length}</span></button>
-              {visibleTopics.map(genre => <button key={genre} type="button" aria-pressed={selectedGenre === genre} onClick={() => setSelectedGenre(genre)}>{genre}</button>)}
-              {genres.length > 6 && <button className="library-more-topics" type="button" aria-expanded={showAllTopics} onClick={() => setShowAllTopics(!showAllTopics)}>{showAllTopics ? 'Fewer topics' : 'More topics'}<ChevronDown className={showAllTopics ? 'is-expanded' : ''} aria-hidden="true" /></button>}
+              <button type="button" data-analytics-name="all_books" aria-pressed={!selectedGenre} onClick={() => setSelectedGenre('')}>All books<span>{books.length}</span></button>
+              {visibleTopics.map(genre => <button key={genre} type="button" data-analytics-name={`category_${genre}`} aria-pressed={selectedGenre === genre} onClick={() => setSelectedGenre(genre)}>{genre}</button>)}
+              {genres.length > 6 && <button className="library-more-topics" type="button" data-analytics-name="toggle_topics" aria-expanded={showAllTopics} onClick={() => setShowAllTopics(!showAllTopics)}>{showAllTopics ? 'Fewer topics' : 'More topics'}<ChevronDown className={showAllTopics ? 'is-expanded' : ''} aria-hidden="true" /></button>}
             </div>
             <div id="library-advanced-filters" className="library-advanced-filters" hidden={!showFilters}>
               <label htmlFor="library-category">Category<select id="library-category" value={selectedGenre} onChange={event => setSelectedGenre(event.target.value)}><option value="">All categories</option>{genres.map(genre => <option key={genre}>{genre}</option>)}</select></label>
@@ -179,7 +189,7 @@ const SummariesPage: React.FC<SummariesPageProps> = ({ surface = 'public' }) => 
               {selectedGenre && <button type="button" onClick={() => setSelectedGenre('')} aria-label={'Remove category: ' + selectedGenre}>{selectedGenre}<X aria-hidden="true" /></button>}
               {selectedAuthor && <button type="button" onClick={() => setSelectedAuthor('')} aria-label={'Remove author: ' + selectedAuthor}>{selectedAuthor}<X aria-hidden="true" /></button>}
               {selectedRating && <button type="button" onClick={() => setSelectedRating('')} aria-label="Remove minimum rating">{selectedRating}+ stars<X aria-hidden="true" /></button>}
-              <button type="button" className="library-clear" onClick={clearFilters}>Clear all</button>
+              <button type="button" data-analytics-name="clear_filters" className="library-clear" onClick={clearFilters}>Clear all</button>
             </div>}
             {error && <div className="library-error" role="alert"><p>{books.length ? 'The library could not refresh. Showing your last loaded collection.' : 'The library could not load. Try again to see the collection.'}</p><button type="button" onClick={() => void refreshBooks()} disabled={loading}>{loading ? 'Retrying…' : 'Try again'}</button></div>}
             {loading ? <div className="library-grid" aria-hidden="true">{Array.from({ length: 8 }, (_, index) => <div className="library-skeleton" key={index}><div /><span /><span /></div>)}</div> : filteredBooks.length ? (

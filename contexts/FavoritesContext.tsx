@@ -5,6 +5,7 @@ import { db } from '../firebase';
 import { UserScopedRealtimeStore, type UserIdentityToken } from './userScopedRealtime';
 import { OptimisticFavoritesState } from './favoritesState';
 import { getBrowserStorage, safeReadItem, safeRemoveItem } from './userScopedPersistence';
+import { trackEvent } from '../utils/analytics';
 
 interface FavoritesContextType {
   favorites: string[];
@@ -150,6 +151,7 @@ export const FavoritesProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }, { merge: true }).then(() => {
       if (!scopedStore.isCurrent(token)) return;
       const rebasedFavorites = optimisticState.resolve(mutation.token, true);
+      trackEvent('bookmark_add', { content_id: bookId, content_type: 'book_summary' });
       scopedStore.publish(token, {
         favorites: rebasedFavorites,
         error: null,
@@ -191,6 +193,7 @@ export const FavoritesProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }, { merge: true }).then(() => {
       if (!scopedStore.isCurrent(token)) return;
       const rebasedFavorites = optimisticState.resolve(mutation.token, true);
+      trackEvent('bookmark_remove', { content_id: bookId, content_type: 'book_summary' });
       scopedStore.publish(token, {
         favorites: rebasedFavorites,
         error: null,

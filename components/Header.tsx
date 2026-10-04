@@ -27,6 +27,7 @@ import { useBooks } from '../contexts/BooksContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useReaderMode } from '../contexts/ReaderModeContext';
 import { searchBooks, SearchResult } from '../services/searchService';
+import { trackEvent } from '../utils/analytics';
 import {
   getActiveNavigationGroup,
   getNextNavigationMenu,
@@ -261,6 +262,7 @@ const Header: React.FC = () => {
       if (!query) return;
 
       const results = await searchBooks(query, language, books);
+      trackEvent('library_search', { search_length: query.length, result_count: results.length, placement: 'header' });
       if (results.length > 0) {
         runGuardedNavigation(confirmNavigation, () => {
           navigate(results[0].path);
@@ -465,6 +467,7 @@ const Header: React.FC = () => {
         <header
           ref={headerRef}
           data-testid="reading-ribbon"
+          data-analytics-area="header"
           data-compact={isScrolled ? 'true' : 'false'}
           className={`reading-ribbon-grain font-nav pointer-events-auto relative mx-auto text-[#123D2F] transition-[max-width,min-height,border-radius,background-color,box-shadow] duration-300 ease-out ${
             isScrolled
@@ -609,6 +612,7 @@ const Header: React.FC = () => {
                     ref={desktopSearchTriggerRef}
                     type="button"
                     onClick={openSearch}
+                    data-analytics-name="open_search"
                     className="group flex h-11 items-center gap-2 rounded-[16px] px-3 text-[#53675E] outline-none transition-[background-color,color,transform] duration-150 hover:bg-[#F0EADF] hover:text-[#123D2F] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552]"
                     aria-label="Search summaries"
                   >

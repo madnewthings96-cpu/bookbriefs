@@ -18,6 +18,7 @@ import AdminRoute from './components/AdminRoute';
 import ScrollToTop from './components/ScrollToTop';
 import Spinner from './components/Spinner';
 import InitialPageReady from './components/InitialPageReady';
+import AnalyticsTracking from './components/AnalyticsTracking';
 import NotFoundPage from './pages/NotFoundPage';
 import DashboardNotFoundPage from './components/dashboard/DashboardNotFoundPage';
 import PrivatePageSEO from './components/PrivatePageSEO';
@@ -207,6 +208,7 @@ const AppFrame: React.FC = () => {
 const AppContent: React.FC = () => {
   return (
     <BrowserRouter>
+      <AnalyticsTracking />
       <AppFrame />
     </BrowserRouter>
   );

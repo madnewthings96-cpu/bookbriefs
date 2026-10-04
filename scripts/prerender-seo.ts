@@ -9,7 +9,7 @@ import ArabicSummaryReferences from '../components/ArabicSummaryReferences.tsx';
 import { arabicBookSummaries, type SummaryLanguage } from '../translations/arabicBookSummaries.ts';
 import { getSummaryPath, getSummaryAlternates, arabicCategoryNames } from '../utils/bookLocales.ts';
 import { getBookSummaryTranslation } from '../translations/bookSummaries.ts';
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BRAND_NAME, CALCULATOR_ROUTES, CATEGORY_HUBS, DEFAULT_OG_IMAGE, PRIVATE_SEO_ROUTES, SITE_URL, canonicalRoutePath } from '../utils/seoConfig.ts';
@@ -25,8 +25,7 @@ import { blogPosts, getFullContent } from '../components/blog/blogContent.ts';
 import { getBlogPostDirection } from '../components/blog/blogPageModel.ts';
 import type { BlogPost } from '../components/blog/blogPageModel.ts';
 import type { BookDefinition } from './types.js';
-import { loadPublishedNewsCatalog } from './newsCatalog.ts';
-import { buildNewsArticlePage, buildNewsIndexPage } from './newsSeo.ts';
+import { buildNewsIndexPage } from './newsSeo.ts';
 
 interface PrerenderPage {
   path: string;
@@ -586,16 +585,20 @@ async function writeRouteFile(template: string, page: PrerenderPage) {
   await writeFile(filePath, renderPage(template, page), 'utf8');
 }
 
+export async function removeNewsArticleSnapshots(outputDirectory: string): Promise<void> {
+  // Also clean standalone prerender runs over a previous deployment's output.
+  // Neither host may serve withdrawn article bodies or index metadata snapshots.
+  await rm(path.join(outputDirectory, 'news'), { recursive: true, force: true });
+}
+
 async function main() {
   const distIndex = path.join(process.cwd(), 'dist', 'index.html');
   const template = await readFile(distIndex, 'utf8');
-  const [books, newsArticles] = await Promise.all([
-    loadBookCatalog(),
-    loadPublishedNewsCatalog(),
-  ]);
+  const books = await loadBookCatalog();
   const connectionStyles = (await readdir(path.join(process.cwd(), 'dist', 'assets')))
     .filter(file => /^IdeasInTheWildPage-.*\.css$/.test(file)).map(file => `/assets/${file}`);
   if (!connectionStyles.length) throw new Error('Missing Ideas in the Wild stylesheet in production build.');
+  await removeNewsArticleSnapshots(path.join(process.cwd(), 'dist'));
   const pages: PrerenderPage[] = [
     homePage(),
     tradeAnalyzerLandingPage(),
@@ -603,8 +606,8 @@ async function main() {
     summariesLandingPage(books, false, '/summaries'),
     ...blogPosts.map(articlePage),
     articleIndexPage(),
-    buildNewsIndexPage(newsArticles),
-    ...newsArticles.map(buildNewsArticlePage),
+    // Article copy and metadata come from the current publication-aware runtime.
+    buildNewsIndexPage([]),
     ...CALCULATOR_ROUTES.map(calculatorPage),
     ...CATEGORY_HUBS.flatMap((category) => [
       categoryPage(category, books, false),

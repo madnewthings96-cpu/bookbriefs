@@ -42,6 +42,8 @@ const FavoriteButton: React.FC<FavoriteButtonProps> = ({ bookId, size = 'md', cl
   return (
     <>
       <button
+        data-analytics-name={isFav ? 'remove_bookmark' : 'add_bookmark'}
+        data-analytics-content-id={bookId}
         onClick={handleClick}
         className={`${sizeClasses[size]} flex items-center justify-center rounded-full transition-all duration-300 ${
           isFav 

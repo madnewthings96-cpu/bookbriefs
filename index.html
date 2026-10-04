@@ -10,7 +10,6 @@
   <meta name="p:domain_verify" content="8481c9d3e2bf0a77d02a80c2273f824c" />
 
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8S0RPM3B4E"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
@@ -18,6 +17,24 @@
 
     gtag('config', 'G-8S0RPM3B4E');
     gtag('config', 'G-V9DBHQ611L');
+    // Keep local development and previews out of production Analytics reports.
+    if (['ta7leel.pro', 'www.ta7leel.pro'].includes(window.location.hostname)) {
+      const analyticsScript = document.createElement('script');
+      analyticsScript.async = true;
+      analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-8S0RPM3B4E';
+      document.head.appendChild(analyticsScript);
+    }
+  </script>
+  <!-- Microsoft Clarity: production only; recorded page text is masked below. -->
+  <script type="text/javascript">
+    if (['ta7leel.pro', 'www.ta7leel.pro'].includes(window.location.hostname)
+      && typeof window.clarity !== 'function') {
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "ysh9dnevu4");
+    }
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -172,7 +189,7 @@
   <link rel="stylesheet" href="/opening-book.css" />
 </head>
 
-<body class="bg-white">
+<body class="bg-white" data-clarity-mask="true">
   <div id="root"></div>
 <div id="opening-book" class="opening-stage" aria-hidden="true" hidden><div class="opening-composition"><div class="opening-scene" aria-hidden="true"><div class="opening-shadow"></div><div class="opening-book"><div class="opening-back"></div><div class="opening-ribbon"></div><div class="opening-paper"><div class="opening-page-copy"><small>AN IDEA TO KEEP</small>Big changes<br>begin with<br><span class="opening-highlight">small steps.</span><div class="opening-line"></div><div class="opening-line"></div><div class="opening-line opening-short"></div></div></div><div class="opening-paper opening-leaf"><div class="opening-page-copy"><div class="opening-line"></div><div class="opening-line"></div><div class="opening-line opening-short"></div><div class="opening-line"></div></div></div><div class="opening-paper opening-leaf opening-two"></div><div class="opening-cover"><div class="opening-face"><svg class="opening-emblem" viewBox="0 0 40 48"><path d="M10 33C4 15 22 8 33 7c0 16-4 29-20 28M9 42C12 29 19 20 29 12M17 27l10-2M21 21l-1-7"/></svg><div class="opening-cover-title">TA7LEEL</div><div class="opening-cover-rule"></div></div><div class="opening-face opening-inside"></div></div></div></div><p class="opening-heading">Your next insight awaits.</p><div class="opening-status" role="status"><span class="opening-dot"></span>Opening a new chapter</div><button class="opening-skip" type="button">Continue to site</button></div></div>
   <script src="/opening-book.js"></script>

@@ -22,7 +22,7 @@ const authContext = (uid = 'reader-1', email = 'reader@example.com') =>
   testEnv.authenticatedContext(uid, { email });
 
 const adminContext = () =>
-  testEnv.authenticatedContext('admin-user', { email: 'belhalyt01@proton.me' });
+  testEnv.authenticatedContext('ME2iHxeBWgcSTpc1HKwKbSCrQ7t2', { email: 'belhalyt01@proton.me' });
 
 const feedbackPayload = (uid = 'reader-1', email = 'reader@example.com') => ({
   message: 'The summary was useful.',
@@ -210,6 +210,23 @@ describe('Firestore security rules', () => {
   });
 
   describe('existing administrator capabilities', () => {
+    it('never grants administrator access by email, regardless of verification', async () => {
+      await seedDocument('users/other', { private: true });
+      await seedDocument('feedback/private', { message: 'Private feedback' });
+      await seedDocument('newsArticles/draft', newsPayload({ status: 'draft', publishedAt: null }));
+      for (const verified of [undefined, false, true]) {
+        const claims = { email: 'belhalyt01@proton.me' };
+        if (verified !== undefined) claims.email_verified = verified;
+        const db = testEnv.authenticatedContext('email-impostor', claims).firestore();
+        await assertFails(db.doc('users/other').get());
+        await assertFails(db.doc('users/other').update({ private: false }));
+        await assertFails(db.doc('feedback/private').get());
+        await assertFails(db.doc('newsArticles/draft').get());
+        await assertFails(db.doc('books/forged').set({ title: 'Forged catalog' }));
+        await assertSucceeds(db.doc('users/email-impostor').set({ own: true }));
+      }
+    });
+
     it('retains admin CRUD on every previously matched collection and user subcollection', async () => {
       for (const context of [adminContext(), authContext('ME2iHxeBWgcSTpc1HKwKbSCrQ7t2', 'other@example.com')]) {
         for (const path of ['users/other', 'users/other/goals/item', 'users/other/trades/item', 'users/other/custom/item', 'feedback/item', 'reading_challenges/item', 'communityMessages/item', 'books/item', 'progress/other', 'favorites/other', 'notes/other', 'highlights/other']) {
@@ -221,6 +238,82 @@ describe('Firestore security rules', () => {
         }
       }
       await assertFails(adminContext().firestore().doc('unlisted/item').set({ value: true }));
+    });
+  });
+
+  describe('community message integrity', () => {
+    const message = (overrides = {}) => ({
+      userId: 'reader-1', content: 'A community message', likes: [], replies: 0, ...overrides,
+    });
+
+    it('preserves public reads, owner content edits/deletes and caller-owned likes', async () => {
+      const owner = authContext().firestore().doc('communityMessages/message');
+      const reader = authContext('reader-2').firestore().doc('communityMessages/message');
+      await assertSucceeds(owner.set(message()));
+      await assertSucceeds(testEnv.unauthenticatedContext().firestore().doc(owner.path).get());
+      await assertSucceeds(owner.update({ content: 'Edited by the owner' }));
+      await assertFails(reader.update({ content: 'Not my message' }));
+      await assertSucceeds(reader.update({ likes: firebase.firestore.FieldValue.arrayUnion('reader-2') }));
+      await assertSucceeds(owner.update({ likes: firebase.firestore.FieldValue.arrayUnion('reader-1') }));
+      await assertSucceeds(reader.update({ likes: firebase.firestore.FieldValue.arrayRemove('reader-2') }));
+      assert.deepEqual((await owner.get()).data().likes, ['reader-1']);
+      await assertFails(reader.delete());
+      await assertSucceeds(owner.delete());
+    });
+
+    it('rejects forged author and engagement on creation', async () => {
+      const db = authContext().firestore();
+      for (const [index, fields] of [
+        { userId: 'victim' }, { likes: ['victim'] }, { likes: ['reader-1', 'reader-1'] },
+        { likes: 'reader-1' }, { replies: 1 }, { replies: '0' },
+      ].entries()) {
+        await assertFails(db.doc(`communityMessages/forged-${index}`).set(message(fields)));
+      }
+      const { likes, ...missingLikes } = message();
+      await assertFails(db.doc('communityMessages/missing-likes').set(missingLikes));
+      await assertFails(testEnv.unauthenticatedContext().firestore().doc('communityMessages/anonymous').set(message()));
+    });
+
+    it('rejects owner author reassignment, removal and whole-document replacement', async () => {
+      const ref = authContext().firestore().doc('communityMessages/message');
+      await ref.set(message());
+      await assertFails(ref.update({ userId: 'victim' }));
+      await assertFails(ref.update({ userId: firebase.firestore.FieldValue.delete() }));
+      await assertFails(ref.set(message({ userId: 'victim', content: 'Forged attribution' })));
+    });
+
+    it('prevents owners and other readers from modifying anyone else\'s reactions', async () => {
+      await seedDocument('communityMessages/message', message({ likes: ['reader-3'] }));
+      for (const uid of ['reader-1', 'reader-2']) {
+        const ref = authContext(uid).firestore().doc('communityMessages/message');
+        for (const likes of [[], ['victim'], ['reader-3', 'victim'], ['reader-3', uid, uid], 'bad', [123]]) {
+          await assertFails(ref.update({ likes }));
+        }
+        await assertFails(ref.update({ likes: firebase.firestore.FieldValue.delete() }));
+        await assertFails(ref.update({ content: 'Owner branch must not bypass reactions', likes: [] }));
+        await assertSucceeds(ref.update({ likes: ['reader-3', uid] }));
+        await assertSucceeds(ref.update({ likes: ['reader-3'] }));
+      }
+    });
+
+    it('keeps reply counts immutable for ordinary owners and readers', async () => {
+      await seedDocument('communityMessages/message', message());
+      for (const uid of ['reader-1', 'reader-2']) {
+        const ref = authContext(uid).firestore().doc('communityMessages/message');
+        for (const replies of [1, -1, '0', null, firebase.firestore.FieldValue.delete()]) {
+          await assertFails(ref.update({ replies }));
+        }
+      }
+    });
+
+    it('denies ordinary changes to malformed legacy interactions until an admin repairs them', async () => {
+      const owner = authContext().firestore().doc('communityMessages/message');
+      for (const likes of ['bad', ['reader-3', 'reader-3']]) {
+        await seedDocument(owner.path, message({ likes }));
+        await assertFails(owner.update({ content: 'Editing unsafe legacy state' }));
+        await assertSucceeds(adminContext().firestore().doc(owner.path).update({ likes: [] }));
+        await assertSucceeds(owner.update({ content: 'Editing repaired state' }));
+      }
     });
   });
 

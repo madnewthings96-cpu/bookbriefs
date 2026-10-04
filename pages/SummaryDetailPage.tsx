@@ -31,6 +31,7 @@ import { SummaryVisitTracker } from '../components/summaryVisitModel';
 import { AsyncIdentityGuard, type AsyncIdentityToken } from '../components/asyncIdentityGuard';
 import { getSummaryCatalogSurfaceState } from '../components/summaryCatalogState';
 import { openPdfBlobUrl } from '../utils/pdfDownloadGuard';
+import { trackEvent } from '../utils/analytics';
 import { arabicBookSummaries } from '../translations/arabicBookSummaries';
 import { getSummaryPath, getSummaryAlternates, resolveArabicSummaryId } from '../utils/bookLocales';
 
@@ -352,6 +353,7 @@ const SummaryDetailPage: React.FC<SummaryDetailPageProps> = ({ surface = 'public
     if (!book) return;
     if (currentLanguage === 'ar') {
       window.print();
+      trackEvent('summary_print', { content_id: book.id, content_language: currentLanguage, surface });
       return;
     }
 
@@ -367,6 +369,7 @@ const SummaryDetailPage: React.FC<SummaryDetailPageProps> = ({ surface = 'public
     if (directPdfUrl) {
       if (summaryPdfGuard.isCurrent(pdfToken)) {
         window.open(directPdfUrl, '_blank', 'noopener,noreferrer');
+        trackEvent('summary_pdf_request', { content_id: book.id, content_language: currentLanguage, delivery_method: 'existing_pdf', surface });
       }
       return;
     }
@@ -428,16 +431,17 @@ const SummaryDetailPage: React.FC<SummaryDetailPageProps> = ({ surface = 'public
       });
 
       const pdfBlob = new Blob([doc.output('blob')], { type: 'application/pdf' });
-      openPdfBlobUrl(pdfBlob, {
+      const opened = openPdfBlobUrl(pdfBlob, {
         canCommit: () => summaryPdfGuard.isCurrent(pdfToken),
       });
+      if (opened) trackEvent('summary_pdf_request', { content_id: book.id, content_language: currentLanguage, delivery_method: 'generated_pdf', surface });
     } catch (error) {
       console.error('Error generating PDF:', error);
       if (summaryPdfGuard.isCurrent(pdfToken)) {
         alert('Failed to generate PDF. Please try again.');
       }
     }
-  }, [book, currentLanguage, getBookAuthor, getBookTitle, isAuthenticated, summaryData, summaryPdfGuard, summaryPdfIdentity]);
+  }, [book, currentLanguage, getBookAuthor, getBookTitle, isAuthenticated, summaryData, summaryPdfGuard, summaryPdfIdentity, surface]);
 
   const summaryCatalogState = getSummaryCatalogSurfaceState({
     loading: booksLoading,
@@ -2393,6 +2397,7 @@ const SummaryDetailPage: React.FC<SummaryDetailPageProps> = ({ surface = 'public
                         if (directPdfUrl) {
                           if (summaryPdfGuard.isCurrent(pdfToken)) {
                             window.open(directPdfUrl, '_blank', 'noopener,noreferrer');
+                            trackEvent('summary_pdf_request', { content_id: book.id, content_language: currentLanguage, delivery_method: 'existing_pdf', surface });
                           }
                           return;
                         }
@@ -2448,9 +2453,10 @@ const SummaryDetailPage: React.FC<SummaryDetailPageProps> = ({ surface = 'public
 
                           // Open in new tab using blob URL with proper MIME type
                           const pdfBlob = new Blob([doc.output('blob')], { type: 'application/pdf' });
-                          openPdfBlobUrl(pdfBlob, {
+                          const opened = openPdfBlobUrl(pdfBlob, {
                             canCommit: () => summaryPdfGuard.isCurrent(pdfToken),
                           });
+                          if (opened) trackEvent('summary_pdf_request', { content_id: book.id, content_language: currentLanguage, delivery_method: 'generated_pdf', surface });
                         } catch (error) {
                           console.error('Error generating PDF:', error);
                           if (summaryPdfGuard.isCurrent(pdfToken)) {

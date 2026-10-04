@@ -4,6 +4,7 @@ import { db } from '../firebase';
 import { useAuth } from '../contexts/AuthContext';
 import { Link } from 'react-router-dom';
 import Spinner from '../components/Spinner';
+import { isAdminIdentity } from '../utils/adminAuth';
 
 interface Feedback {
   id: string;
@@ -25,11 +26,9 @@ const FeedbackPage: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'new' | 'reviewed' | 'resolved'>('all');
   const { user, isAuthenticated } = useAuth();
 
-  const ADMIN_EMAIL = 'belhalyt01@proton.me';
-
   useEffect(() => {
     // Immediate client-side check for non-admins (optimization)
-    if (isAuthenticated && user && user.email !== ADMIN_EMAIL) {
+    if (isAuthenticated && !isAdminIdentity(user)) {
       setAccessDenied(true);
       setLoading(false);
       return;
@@ -39,6 +38,8 @@ const FeedbackPage: React.FC = () => {
       setLoading(false);
       return;
     }
+
+    setAccessDenied(false);
 
     // Subscribe to real-time feedback updates
     const feedbackRef = collection(db, 'feedback');

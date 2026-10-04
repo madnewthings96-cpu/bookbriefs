@@ -180,7 +180,7 @@ test('unknown pages and private pages have crawlable noindex responses configure
   assert.doesNotMatch(robots, /User-agent: Googlebot|Disallow: \/login|Disallow: \/pdfs/);
 });
 
-test('newly published news routes reach the runtime before their next static deployment', async () => {
+test('news routes always reach the current publication-aware runtime', async () => {
   const config = await read('netlify.toml');
   const redirects = config.split('[[redirects]]').slice(1);
   const newsFallbackIndex = redirects.findIndex((block) => /from\s*=\s*"\/news\/\*"/.test(block));
@@ -190,7 +190,7 @@ test('newly published news routes reach the runtime before their next static dep
   assert.ok(newsFallbackIndex >= 0, 'Missing the dynamic news route fallback.');
   assert.ok(notFoundIndex > newsFallbackIndex, 'The news fallback must run before the 404 catch-all.');
   assert.match(newsFallback, /to\s*=\s*"\/index\.html"\s+status\s*=\s*200/);
-  assert.doesNotMatch(newsFallback, /force\s*=\s*true/);
+  assert.match(newsFallback, /force\s*=\s*true/);
 });
 
 test('every sitemap URL has static HTML or an explicit server route', async () => {
@@ -230,4 +230,6 @@ test('Market News has a crawlable weekly editorial fallback without JavaScript',
   assert.match(html, /<h1>Market News<\/h1>/);
   assert.doesNotMatch(html, /noindex/);
   assert.match(sitemap, /<loc>https:\/\/www\.ta7leel\.pro\/news\/<\/loc>[\s\S]*?<changefreq>weekly<\/changefreq>/);
+  assert.doesNotMatch(html, /"@type":"NewsArticle"|href="\/news\/[^"/]+\//);
+  assert.doesNotMatch(sitemap, /<loc>[^<]*\/news\/[^<]+<\/loc>/);
 });

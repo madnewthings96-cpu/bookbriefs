@@ -5,14 +5,26 @@ service cloud.firestore {
     
     // Admin check function
     function isAdmin() {
-      return request.auth != null && 
-             (request.auth.uid == 'ME2iHxeBWgcSTpc1HKwKbSCrQ7t2' || 
-              request.auth.token.email == 'belhalyt01@proton.me');
+      return request.auth != null &&
+             request.auth.uid == 'ME2iHxeBWgcSTpc1HKwKbSCrQ7t2';
     }
 
     // Helper to check if user is authenticated
     function isAuthenticated() {
       return request.auth != null;
+    }
+
+    function isValidCommunityInteractionUpdate() {
+      let previousLikes = resource.data.likes;
+      let nextLikes = request.resource.data.likes;
+      return previousLikes is list && nextLikes is list &&
+             previousLikes.size() == previousLikes.toSet().size() &&
+             nextLikes.size() == nextLikes.toSet().size() &&
+             previousLikes.toSet().difference(nextLikes.toSet()).hasOnly([request.auth.uid]) &&
+             nextLikes.toSet().difference(previousLikes.toSet()).hasOnly([request.auth.uid]) &&
+             resource.data.replies is int && resource.data.replies >= 0 &&
+             request.resource.data.replies is int &&
+             request.resource.data.replies == resource.data.replies;
     }
 
     function isValidReadingChallenge(data) {
@@ -283,15 +295,19 @@ service cloud.firestore {
     match /communityMessages/{messageId} {
       allow read, write: if isAdmin();
       allow read: if true;
-      allow create: if isAuthenticated() && 
-                   request.resource.data.userId == request.auth.uid;
-      
-      // Allow updating only specific fields (likes, replies) for community interaction
-      // OR allow full update if owner
-      allow update: if isAuthenticated() && (
-        resource.data.userId == request.auth.uid || 
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'replies'])
-      );
+      allow create: if isAuthenticated() &&
+                    request.resource.data.userId == request.auth.uid &&
+                    request.resource.data.likes is list && request.resource.data.likes.size() == 0 &&
+                    request.resource.data.replies is int && request.resource.data.replies == 0;
+
+      // Authors remain immutable. Owners can edit content, but all ordinary
+      // users can only change their own reaction; reply counts are trusted state.
+      allow update: if isAuthenticated() &&
+                    request.resource.data.userId == resource.data.userId &&
+                    isValidCommunityInteractionUpdate() && (
+                      resource.data.userId == request.auth.uid ||
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+                    );
       
       allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
     }

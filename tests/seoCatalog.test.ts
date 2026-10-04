@@ -112,18 +112,6 @@ test('required news catalog failures explain how to configure the build', async 
   );
 });
 
-test('Netlify production builds require the news catalog while local builds default to fallback', async () => {
-  const [netlify, environmentTemplate] = await Promise.all([
-    readFile(new URL('../netlify.toml', import.meta.url), 'utf8'),
-    readFile(new URL('../.env.example', import.meta.url), 'utf8'),
-  ]);
-  const productionEnvironment = netlify.match(/\[context\.production\.environment\]([\s\S]*?)(?=\n\[[^\n]+\]|$)/)?.[1] ?? '';
-
-  assert.match(productionEnvironment, /^\s*NEWS_CATALOG_REQUIRED\s*=\s*"true"\s*$/m);
-  assert.match(environmentTemplate, /^NEWS_CATALOG_REQUIRED=false$/m);
-  assert.match(environmentTemplate, /production builds must set this to true/i);
-});
-
 test('news article fallback includes escaped crawlable copy and NewsArticle schema', () => {
   const article = makeNewsArticleFixture({
     slug: 'weekly-outlook',

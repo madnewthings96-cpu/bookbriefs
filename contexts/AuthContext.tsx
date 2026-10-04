@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState, ReactNode } from 'react';
 import {
   createUserWithEmailAndPassword,
+  getAdditionalUserInfo,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
@@ -9,6 +10,7 @@ import {
   updateProfile,
 } from 'firebase/auth';
 import { auth, googleProvider } from '../firebase';
+import { trackEvent } from '../utils/analytics';
 import {
   createAuthObserverFlow,
   disposeCurrentAuthObserverSubscription,
@@ -92,6 +94,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     try {
       if (observerFlow.getState().authError) retryAuth('login');
       await signInWithEmailAndPassword(auth, email.trim(), password);
+      trackEvent('login', { method: 'email' });
       return true;
     } catch (error) {
       console.error('Login failed:', error);
@@ -103,6 +106,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     try {
       if (observerFlow.getState().authError) retryAuth('signup');
       const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+      trackEvent('sign_up', { method: 'email' });
       if (name.trim()) await updateProfile(credential.user, { displayName: name.trim() });
       return true;
     } catch (error) {
@@ -114,7 +118,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const loginWithGoogle = async (): Promise<boolean> => {
     try {
       if (observerFlow.getState().authError) retryAuth('google');
-      await signInWithPopup(auth, googleProvider);
+      const credential = await signInWithPopup(auth, googleProvider);
+      trackEvent(getAdditionalUserInfo(credential)?.isNewUser ? 'sign_up' : 'login', { method: 'google' });
       return true;
     } catch (error) {
       console.error('Google login failed:', error);

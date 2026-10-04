@@ -20,6 +20,7 @@ export const CoffeeSupportCardView: React.FC<CoffeeSupportCardViewProps> = ({
   shouldReduceMotion = false,
 }) => (
   <motion.aside
+    data-analytics-area="support_popup"
     role="region"
     aria-live="polite"
     aria-labelledby="coffee-support-title"
@@ -36,6 +37,7 @@ export const CoffeeSupportCardView: React.FC<CoffeeSupportCardViewProps> = ({
       type="button"
       onClick={onDismiss}
       aria-label="Dismiss coffee support message"
+      data-analytics-name="dismiss_support"
       className="absolute right-2.5 top-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#65766C] transition-[background-color,color,transform] duration-200 hover:bg-white/80 hover:text-[#173A2D] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C49552] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF8F1]"
     >
       <X aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.9} />
