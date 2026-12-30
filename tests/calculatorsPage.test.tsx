@@ -71,3 +71,68 @@ test('FIRE keeps calculator guidance ahead of the single ad placement', async ()
   assert.ok(adIndex > checklistIndex);
   assert.equal((markup.match(/aria-label="Advertisements"/g) || []).length, 1);
 });
+
+test('Arabic position size page renders localized form labels, RTL direction, EN switch link, and reference table', async () => {
+  const markup = await renderCalculatorsPage('/ar/tools/position-size-calculator');
+
+  assert.match(markup, /dir="rtl"/);
+  assert.doesNotMatch(markup, /Account Balance \(\$\)/);
+  assert.doesNotMatch(markup, /Calculate Position Size/);
+  assert.match(markup, /عملة الحساب/);
+  assert.match(markup, /رصيد الحساب/);
+  assert.match(markup, /نسبة المخاطرة/);
+  assert.match(markup, /href="\/calculators\/position-size\/?"/);
+  assert.match(markup, /<table[\s>][\s\S]*<thead[\s>][\s\S]*<tbody[\s>]/);
+});
+
+test('other Arabic calculator routes render localized Arabic UIs and reference tables', async () => {
+  const fireMarkup = await renderCalculatorsPage('/ar/tools/fire-calculator');
+  assert.match(fireMarkup, /dir="rtl"/);
+  assert.doesNotMatch(fireMarkup, /Financial Independence Planner/);
+  assert.match(fireMarkup, /مخطط الاستقلال المالي والتقاعد المبكر/);
+  assert.match(fireMarkup, /تغطي\s*<span dir="ltr"[^>]*>\$48,000<\/span>\s*سنوياً/);
+  assert.match(fireMarkup, /href="\/calculators\/fire\/?"/);
+  assert.match(fireMarkup, /<table[\s>][\s\S]*<thead[\s>][\s\S]*<tbody[\s>]/);
+
+  const compoundMarkup = await renderCalculatorsPage('/ar/tools/compound-interest-calculator');
+  assert.match(compoundMarkup, /dir="rtl"/);
+  assert.match(compoundMarkup, /حاسبة ومحاكاة الفائدة المركبة/);
+  assert.match(compoundMarkup, /سنوات/);
+  assert.doesNotMatch(compoundMarkup, /(?:>|\s)(?:5|10)\s*سنة/);
+  assert.match(compoundMarkup, /href="\/calculators\/compound-interest\/?"/);
+  assert.match(compoundMarkup, /<table[\s>][\s\S]*<thead[\s>][\s\S]*<tbody[\s>]/);
+
+  const pipMarkup = await renderCalculatorsPage('/ar/tools/pip-value-calculator');
+  assert.match(pipMarkup, /dir="rtl"/);
+  assert.doesNotMatch(pipMarkup, /Instrument \/ Pair/);
+  assert.match(pipMarkup, /الأداة المالية \/ زوج العملات/);
+  assert.match(pipMarkup, /احسب قيمة النقطة/);
+  assert.match(pipMarkup, /href="\/calculators\/pip-value\/?"/);
+  assert.match(pipMarkup, /<table[\s>][\s\S]*<thead[\s>][\s\S]*<tbody[\s>]/);
+});
+
+test('Footer renders direct crawlable links to all English and Arabic calculator routes', async () => {
+  const { default: Footer } = await import('../components/Footer');
+  const markup = renderToStaticMarkup(
+    React.createElement(StaticRouter, { location: '/' }, React.createElement(Footer)),
+  );
+
+  const expectedRoutes = [
+    '/calculators/',
+    '/calculators/position-size/',
+    '/calculators/pip-value/',
+    '/calculators/compound-interest/',
+    '/calculators/fire/',
+    '/ar/tools/position-size-calculator/',
+    '/ar/tools/pip-value-calculator/',
+    '/ar/tools/compound-interest-calculator/',
+    '/ar/tools/fire-calculator/',
+  ];
+
+  for (const route of expectedRoutes) {
+    assert.ok(
+      markup.includes(`href="${route}"`),
+      `expected Footer to contain crawlable link href="${route}"`,
+    );
+  }
+});

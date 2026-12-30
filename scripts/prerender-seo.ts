@@ -12,7 +12,7 @@ import { getBookSummaryTranslation } from '../translations/bookSummaries.ts';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { BRAND_NAME, CALCULATOR_ROUTES, CATEGORY_HUBS, DEFAULT_OG_IMAGE, PRIVATE_SEO_ROUTES, SITE_URL, canonicalRoutePath } from '../utils/seoConfig.ts';
+import { BRAND_NAME, CALCULATOR_ROUTES, CATEGORY_HUBS, DEFAULT_OG_IMAGE, PRIVATE_SEO_ROUTES, SITE_URL, canonicalRoutePath, getCalculatorAlternates } from '../utils/seoConfig.ts';
 import {
   absoluteUrl,
   escapeHtml,
@@ -43,7 +43,7 @@ interface PrerenderPage {
   styles?: string[];
   body: string;
   schema: Record<string, unknown>[];
-  alternates?: Array<{ language: SummaryLanguage; href: string }>;
+  alternates?: Array<{ language: SummaryLanguage | 'x-default'; href: string }>;
 }
 
 function setHtmlAttrs(html: string, lang: 'en' | 'ar', dir: 'ltr' | 'rtl'): string {
@@ -389,9 +389,48 @@ function summariesLandingPage(books: BookDefinition[], arabic: boolean, pathName
 }
 
 function calculatorPage(route: (typeof CALCULATOR_ROUTES)[number]): PrerenderPage {
-  const body = `    <main class="seo-prerender mx-auto max-w-5xl px-4 py-10" dir="${route.language === 'ar' ? 'rtl' : 'ltr'}">
+  const isArabic = route.language === 'ar';
+  const alternates = getCalculatorAlternates(route);
+  const altLinkTarget = isArabic
+    ? alternates.find((item) => item.language === 'en')?.href
+    : alternates.find((item) => item.language === 'ar')?.href;
+  const languageSwitchHref = altLinkTarget
+    ? new URL(altLinkTarget).pathname
+    : isArabic
+      ? '/calculators/'
+      : '/ar/tools/position-size-calculator/';
+  const languageSwitchLabel = isArabic ? 'English version' : 'النسخة العربية';
+
+  const referenceTableHtml = route.referenceTable
+    ? `
+      <section class="mt-10">
+        <h2 class="text-2xl font-bold text-gray-950">${escapeHtml(route.referenceTable.title)}</h2>
+        ${route.referenceTable.subtitle ? `<p class="mt-2 text-sm text-gray-600">${escapeHtml(route.referenceTable.subtitle)}</p>` : ''}
+        <div class="mt-4 overflow-x-auto rounded-xl bg-white shadow-sm ring-1 ring-gray-200">
+          <table class="min-w-full divide-y divide-gray-200 text-sm">
+            <thead class="bg-gray-50">
+              <tr>
+                ${route.referenceTable.headers.map((header) => `<th scope="col" class="px-4 py-3 text-start font-semibold text-gray-900">${escapeHtml(header)}</th>`).join('\n                ')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              ${route.referenceTable.rows
+                .map(
+                  (row) => `<tr>${row.map((cell, idx) => `<td class="px-4 py-3 ${idx === 0 ? 'font-medium text-gray-900' : 'text-gray-700 tabular-nums'}">${escapeHtml(cell)}</td>`).join('')}</tr>`,
+                )
+                .join('\n              ')}
+            </tbody>
+          </table>
+        </div>
+      </section>`
+    : '';
+
+  const body = `    <main class="seo-prerender mx-auto max-w-5xl px-4 py-10" dir="${isArabic ? 'rtl' : 'ltr'}">
       <section>
-        <p class="text-sm font-bold uppercase tracking-wide text-orange-700">${escapeHtml(route.eyebrow)}</p>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <p class="text-sm font-bold uppercase tracking-wide text-orange-700">${escapeHtml(route.eyebrow)}</p>
+          <a class="inline-flex items-center rounded-full border border-gray-300 px-3 py-1 text-xs font-semibold text-gray-800 underline" href="${escapeHtml(languageSwitchHref)}" hreflang="${isArabic ? 'en' : 'ar'}">${escapeHtml(languageSwitchLabel)}</a>
+        </div>
         <h1 class="mt-3 text-4xl font-bold text-gray-950">${escapeHtml(route.h1)}</h1>
         <p class="mt-4 max-w-3xl text-lg leading-8 text-gray-700">${escapeHtml(route.intro)}</p>
         <p class="mt-4 max-w-3xl text-gray-700">${escapeHtml(route.description)}</p>
@@ -409,7 +448,7 @@ function calculatorPage(route: (typeof CALCULATOR_ROUTES)[number]): PrerenderPag
             ${route.mistakes.map((mistake) => `<li>${escapeHtml(mistake)}</li>`).join('\n            ')}
           </ul>
         </article>
-      </section>
+      </section>${referenceTableHtml}
 
       <section class="mt-10">
         <h2 class="text-2xl font-bold text-gray-950">${escapeHtml(route.stepsTitle)}</h2>
@@ -441,7 +480,7 @@ function calculatorPage(route: (typeof CALCULATOR_ROUTES)[number]): PrerenderPag
           <h2 class="text-2xl font-bold text-gray-950">${escapeHtml(route.relatedToolsTitle)}</h2>
           <ul class="mt-4 space-y-2">
             ${route.relatedTools
-              .map((tool) => `<li><a class="text-orange-700 underline" href="${escapeHtml(tool.path)}">${escapeHtml(tool.label)}</a></li>`)
+              .map((tool) => `<li><a class="text-orange-700 underline" href="${escapeHtml(canonicalRoutePath(tool.path))}">${escapeHtml(tool.label)}</a></li>`)
               .join('\n            ')}
           </ul>
         </article>
@@ -449,25 +488,26 @@ function calculatorPage(route: (typeof CALCULATOR_ROUTES)[number]): PrerenderPag
           <h2 class="text-2xl font-bold text-gray-950">${escapeHtml(route.relatedSummariesTitle)}</h2>
           <ul class="mt-4 space-y-2">
             ${route.relatedSummaries
-              .map((summary) => `<li><a class="text-orange-700 underline" href="${escapeHtml(summary.path)}">${escapeHtml(summary.label)}</a></li>`)
+              .map((summary) => `<li><a class="text-orange-700 underline" href="${escapeHtml(canonicalRoutePath(summary.path))}">${escapeHtml(summary.label)}</a></li>`)
               .join('\n            ')}
           </ul>
         </article>
       </section>
 
       <footer class="mt-12 border-t border-gray-200 pt-6 text-center text-sm text-gray-500">
-        <p>${route.language === 'ar' ? 'هذه الحاسبة تقدم تقديرات رياضية لأغراض تعليمية وإحصائية فقط، ولا تمثل استشارة مالية.' : 'This calculator provides mathematical estimates for educational and analytical purposes only, and does not constitute financial advice.'}</p>
+        <p>${isArabic ? 'هذه الحاسبة تقدم تقديرات رياضية لأغراض تعليمية وإحصائية فقط، ولا تمثل استشارة مالية.' : 'This calculator provides mathematical estimates for educational and analytical purposes only, and does not constitute financial advice.'}</p>
       </footer>
     </main>`;
 
   return {
     path: route.path,
     lang: route.language,
-    dir: route.language === 'ar' ? 'rtl' : 'ltr',
+    dir: isArabic ? 'rtl' : 'ltr',
     title: route.title,
     description: truncateText(route.description, 155),
     keywords: route.keywords,
     body,
+    ...(alternates.length > 0 && { alternates }),
     schema: [
       websiteSchema(),
       {
@@ -476,8 +516,21 @@ function calculatorPage(route: (typeof CALCULATOR_ROUTES)[number]): PrerenderPag
         name: route.h1,
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'Any',
+        inLanguage: route.language,
         url: absoluteUrl(SITE_URL, canonicalRoutePath(route.path)),
         description: route.description,
+        ...(route.dateModified && { dateModified: route.dateModified }),
+        ...(route.featureList?.length && { featureList: route.featureList }),
+        author: {
+          '@type': 'Organization',
+          name: BRAND_NAME,
+          url: SITE_URL,
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
       },
       {
         '@context': 'https://schema.org',
@@ -492,7 +545,7 @@ function calculatorPage(route: (typeof CALCULATOR_ROUTES)[number]): PrerenderPag
         })),
       },
       breadcrumbSchema([
-        { name: route.language === 'ar' ? 'الرئيسية' : 'Home', path: '/' },
+        { name: isArabic ? 'الرئيسية' : 'Home', path: '/' },
         { name: route.h1, path: route.path },
       ]),
     ],

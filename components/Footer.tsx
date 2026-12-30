@@ -49,6 +49,52 @@ const Footer: React.FC = () => {
           </Link>
         </section>
 
+        <section className="border-t border-forest-900/80 px-5 py-8 sm:px-10">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                Trading &amp; Financial Calculators
+              </h3>
+              <nav className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-forest-200" aria-label="English calculators">
+                <Link to="/calculators/" className="transition-colors duration-200 hover:text-white">
+                  All Calculators
+                </Link>
+                <Link to="/calculators/position-size/" className="transition-colors duration-200 hover:text-white">
+                  Position Size Calculator
+                </Link>
+                <Link to="/calculators/pip-value/" className="transition-colors duration-200 hover:text-white">
+                  Pip Value Calculator
+                </Link>
+                <Link to="/calculators/compound-interest/" className="transition-colors duration-200 hover:text-white">
+                  Compound Interest Calculator
+                </Link>
+                <Link to="/calculators/fire/" className="transition-colors duration-200 hover:text-white">
+                  FIRE Calculator
+                </Link>
+              </nav>
+            </div>
+            <div dir="rtl">
+              <h3 className="text-xs font-bold tracking-wide text-emerald-300">
+                حاسبات التداول والمال
+              </h3>
+              <nav className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-forest-200" aria-label="الحاسبات العربية">
+                <Link to="/ar/tools/position-size-calculator/" className="transition-colors duration-200 hover:text-white">
+                  حاسبة حجم الصفقة واللوت
+                </Link>
+                <Link to="/ar/tools/pip-value-calculator/" className="transition-colors duration-200 hover:text-white">
+                  حاسبة قيمة النقطة
+                </Link>
+                <Link to="/ar/tools/compound-interest-calculator/" className="transition-colors duration-200 hover:text-white">
+                  حاسبة الفائدة المركبة
+                </Link>
+                <Link to="/ar/tools/fire-calculator/" className="transition-colors duration-200 hover:text-white">
+                  حاسبة الحرية المالية (FIRE)
+                </Link>
+              </nav>
+            </div>
+          </div>
+        </section>
+
         <section className="grid border-t border-forest-900/80 md:grid-cols-2">
           <div className="flex min-h-[190px] flex-col justify-between px-5 py-8 sm:px-10 md:min-h-[220px]">
             <Link

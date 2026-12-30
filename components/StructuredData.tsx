@@ -54,13 +54,34 @@ interface BreadcrumbSchemaProps {
   }>;
 }
 
+interface WebApplicationSchemaProps {
+  type: 'webApplication';
+  name: string;
+  description: string;
+  url: string;
+  inLanguage?: 'en' | 'ar';
+  applicationCategory?: string;
+  dateModified?: string;
+  featureList?: string[];
+}
+
+interface FaqPageSchemaProps {
+  type: 'faqPage';
+  faqs: Array<{
+    question: string;
+    answer: string;
+  }>;
+}
+
 type StructuredDataProps = 
   | OrganizationSchemaProps 
   | WebsiteSchemaProps 
   | ArticleSchemaProps 
   | NewsArticleSchemaProps
   | BookSchemaProps
-  | BreadcrumbSchemaProps;
+  | BreadcrumbSchemaProps
+  | WebApplicationSchemaProps
+  | FaqPageSchemaProps;
 
 const StructuredData: React.FC<StructuredDataProps> = (props) => {
   const baseUrl = SITE_URL;
@@ -76,10 +97,11 @@ const StructuredData: React.FC<StructuredDataProps> = (props) => {
           logo: `${baseUrl}/favicon/ta7leel.png`,
           description: 'Transform your learning with powerful book summaries. Get key insights from the world\'s greatest minds.',
           sameAs: [
-            'https://twitter.com/ta7leel',
-            'https://facebook.com/ta7leel',
-            'https://linkedin.com/company/ta7leel',
+            'https://x.com/Ta7leel007',
+            'https://www.instagram.com/ta7leel007',
+            'https://www.youtube.com/@ta7leeel',
             'https://www.pinterest.com/Ta7leelPro',
+            'https://t.me/MadMarkets',
           ],
           contactPoint: {
             '@type': 'ContactPoint',
@@ -188,6 +210,44 @@ const StructuredData: React.FC<StructuredDataProps> = (props) => {
             position: index + 1,
             name: item.name,
             item: item.url.startsWith('http') ? item.url : `${baseUrl}${item.url}`,
+          })),
+        };
+
+      case 'webApplication':
+        return {
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: props.name,
+          applicationCategory: props.applicationCategory || 'FinanceApplication',
+          operatingSystem: 'Any',
+          url: props.url.startsWith('http') ? props.url : `${baseUrl}${props.url}`,
+          description: props.description,
+          ...(props.inLanguage && { inLanguage: props.inLanguage }),
+          ...(props.dateModified && { dateModified: props.dateModified }),
+          ...(props.featureList?.length && { featureList: props.featureList }),
+          author: {
+            '@type': 'Organization',
+            name: BRAND_NAME,
+            url: baseUrl,
+          },
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+        };
+
+      case 'faqPage':
+        return {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: props.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
           })),
         };
 
