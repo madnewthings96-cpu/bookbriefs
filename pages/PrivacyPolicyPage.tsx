@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronLeft } from 'lucide-react';
 import useSEO from '../hooks/useSEO';
 
 const PrivacyPolicyPage: React.FC = () => {
@@ -11,28 +12,26 @@ const PrivacyPolicyPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-[#FAF8F3] py-8 md:py-12">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-6 sm:p-8 md:p-12">
+        <div className="max-w-4xl mx-auto bg-[#FFFFFF] rounded-2xl border border-[#123D2F]/10 shadow-[0_12px_36px_rgba(6,22,16,0.05)] p-6 sm:p-8 md:p-12">
           {/* Back to Home Link */}
           <div className="mb-8">
             <Link
               to="/"
-              className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#123D2F] hover:text-[#2F8A67] transition-colors"
             >
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              العودة للصفحة الرئيسية
+              <ChevronLeft className="w-4 h-4 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
+              <span>العودة للصفحة الرئيسية</span>
             </Link>
           </div>
 
           {/* Privacy Policy Content */}
-          <div className="prose prose-lg max-w-none" dir="rtl" style={{ textAlign: 'right' }}>
-            <h1 style={{ color: '#2F4F4F', fontSize: '2.5rem', marginBottom: '1rem' }}>
+          <div className="prose prose-lg max-w-none font-arabic text-[#061610]" lang="ar" dir="rtl" style={{ textAlign: 'right' }}>
+            <h1 style={{ color: '#123D2F', fontSize: '2.25rem', marginBottom: '1rem' }}>
               سياسة الخصوصية لموقع تحليل (Ta7leel)
             </h1>
-            <p><strong>آخر تحديث: 4 أكتوبر 2026</strong></p>
+            <p className="text-[#4B5F57]"><strong>آخر تحديث: 4 أكتوبر 2026</strong></p>
             <p>
               أهلاً بك في موقع تحليل ("www.ta7leel.pro"). نحن في تحليل نقدر خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح سياسة الخصوصية هذه كيفية جمعنا واستخدامنا وحمايتنا للمعلومات التي نحصل عليها منك عند استخدامك لموقعنا وخدماتنا، والتي تشمل ملخصات الكتب، والمدونات، والأدوات المالية مثل حاسبة حجم الصفقات.
             </p>
@@ -40,13 +39,13 @@ const PrivacyPolicyPage: React.FC = () => {
               تشرح هذه الصفحة ممارساتنا وخياراتك. عندما تكون الموافقة مطلوبة، قد تعرض لك أدوات الموافقة خيارات قبل أن تستخدم خدمات الإعلانات تقنيات التخزين ذات الصلة.
             </p>
 
-            <h2 style={{ color: '#2F4F4F', fontSize: '1.8rem', marginTop: '2rem', marginBottom: '1rem' }}>
+            <h2 style={{ color: '#123D2F', fontSize: '1.65rem', marginTop: '2rem', marginBottom: '1rem' }}>
               1. المعلومات التي نجمعها
             </h2>
             <p>
               نقوم بجمع أنواع مختلفة من المعلومات لعدة أغراض لتحسين وتوفير خدمتنا لك.
             </p>
-            <h4 style={{ color: '#2F4F4F', fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem' }}>
+            <h4 style={{ color: '#123D2F', fontSize: '1.25rem', marginTop: '1.5rem', marginBottom: '0.5rem' }}>
               أ. المعلومات التي تقدمها لنا مباشرة:
             </h4>
             <ul style={{ paddingRight: '1.5rem', marginBottom: '1.5rem' }}>
@@ -64,7 +63,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </li>
             </ul>
 
-            <h4 style={{ color: '#2F4F4F', fontSize: '1.3rem', marginTop: '1.5rem', marginBottom: '0.5rem' }}>
+            <h4 style={{ color: '#123D2F', fontSize: '1.25rem', marginTop: '1.5rem', marginBottom: '0.5rem' }}>
               ب. المعلومات التي نجمعها تلقائيًا:
             </h4>
             <ul style={{ paddingRight: '1.5rem', marginBottom: '1.5rem' }}>
@@ -76,7 +75,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </li>
             </ul>
 
-            <h2 style={{ color: '#2F4F4F', fontSize: '1.8rem', marginTop: '2rem', marginBottom: '1rem' }}>
+            <h2 style={{ color: '#123D2F', fontSize: '1.65rem', marginTop: '2rem', marginBottom: '1rem' }}>
               2. كيف نستخدم معلوماتكم
             </h2>
             <p>
@@ -92,7 +91,7 @@ const PrivacyPolicyPage: React.FC = () => {
               <li style={{ marginBottom: '0.5rem' }}>لمنع الاحتيال وضمان أمان موقعنا.</li>
             </ul>
 
-            <h2 style={{ color: '#2F4F4F', fontSize: '1.8rem', marginTop: '2rem', marginBottom: '1rem' }}>
+            <h2 style={{ color: '#123D2F', fontSize: '1.65rem', marginTop: '2rem', marginBottom: '1rem' }}>
               3. مشاركة المعلومات مع الأطراف الثالثة
             </h2>
             <p>
@@ -115,7 +114,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </li>
             </ul>
 
-            <h2 style={{ color: '#2F4F4F', fontSize: '1.8rem', marginTop: '2rem', marginBottom: '1rem' }}>
+            <h2 style={{ color: '#123D2F', fontSize: '1.65rem', marginTop: '2rem', marginBottom: '1rem' }}>
               4. الإعلانات وملفات الارتباط وخياراتك
             </h2>
             <p>
@@ -123,7 +122,7 @@ const PrivacyPolicyPage: React.FC = () => {
             </p>
             <p>
               يمكنك الاطلاع على{' '}
-              <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">
+              <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className="text-[#123D2F] underline decoration-[#C49552] hover:text-[#2F8A67]">
                 بيان خصوصية Microsoft
               </a>{' '}
               لمزيد من المعلومات عن معالجة البيانات بواسطة خدماتها.
@@ -136,50 +135,50 @@ const PrivacyPolicyPage: React.FC = () => {
             </p>
             <p>
               يمكنك قراءة{' '}
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#123D2F] underline decoration-[#C49552] hover:text-[#2F8A67]">
                 سياسة خصوصية Google
               </a>{' '}
               ومراجعة أو تغيير خيارات الإعلانات في{' '}
-              <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+              <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-[#123D2F] underline decoration-[#C49552] hover:text-[#2F8A67]">
                 إعدادات إعلانات Google
               </a>.
             </p>
 
-            <h2 style={{ color: '#2F4F4F', fontSize: '1.8rem', marginTop: '2rem', marginBottom: '1rem' }}>
+            <h2 style={{ color: '#123D2F', fontSize: '1.65rem', marginTop: '2rem', marginBottom: '1rem' }}>
               5. أمان البيانات
             </h2>
             <p>
               أمان بياناتك يهمنا، ولكن تذكر أنه لا توجد وسيلة نقل عبر الإنترنت أو طريقة تخزين إلكتروني آمنة 100%. بينما نسعى جاهدين لاستخدام وسائل مقبولة تجاريًا لحماية بياناتك الشخصية، لا يمكننا ضمان أمانها المطلق.
             </p>
 
-            <h2 style={{ color: '#2F4F4F', fontSize: '1.8rem', marginTop: '2rem', marginBottom: '1rem' }}>
+            <h2 style={{ color: '#123D2F', fontSize: '1.65rem', marginTop: '2rem', marginBottom: '1rem' }}>
               6. حقوقكم
             </h2>
             <p>
               لديك الحق في الوصول إلى بياناتك الشخصية التي نحتفظ بها، وتصحيحها، أو طلب حذفها. إذا كان لديك حساب على موقعنا، يمكنك مراجعة وتحديث معلومات حسابك. لحذف حسابك أو بياناتك بالكامل، يرجى التواصل معنا عبر البريد الإلكتروني أدناه.
             </p>
 
-            <h2 style={{ color: '#2F4F4F', fontSize: '1.8rem', marginTop: '2rem', marginBottom: '1rem' }}>
+            <h2 style={{ color: '#123D2F', fontSize: '1.65rem', marginTop: '2rem', marginBottom: '1rem' }}>
               7. خصوصية الأطفال
             </h2>
             <p>
               خدماتنا ليست موجهة للأطفال دون سن 13 عامًا. نحن لا نجمع عن قصد معلومات تعريف شخصية من أي شخص دون سن 13 عامًا. إذا كنت والدًا أو وصيًا وعلمت أن طفلك قد زودنا ببيانات شخصية، فيرجى الاتصال بنا.
             </p>
 
-            <h2 style={{ color: '#2F4F4F', fontSize: '1.8rem', marginTop: '2rem', marginBottom: '1rem' }}>
+            <h2 style={{ color: '#123D2F', fontSize: '1.65rem', marginTop: '2rem', marginBottom: '1rem' }}>
               8. تحديثات سياسة الخصوصية
             </h2>
             <p>
               قد نقوم بتحديث سياسة الخصوصية الخاصة بنا من وقت لآخر. سنقوم بإعلامك بأي تغييرات عن طريق نشر سياسة الخصوصية الجديدة على هذه الصفحة. ننصحك بمراجعة هذه السياسة بشكل دوري للاطلاع على أي تغييرات.
             </p>
 
-            <h2 style={{ color: '#2F4F4F', fontSize: '1.8rem', marginTop: '2rem', marginBottom: '1rem' }}>
+            <h2 style={{ color: '#123D2F', fontSize: '1.65rem', marginTop: '2rem', marginBottom: '1rem' }}>
               9. اتصل بنا
             </h2>
             <p>
               إذا كان لديك أي أسئلة حول سياسة الخصوصية هذه، يرجى التواصل معنا عبر البريد الإلكتروني:
               <br />
-              <strong style={{ color: '#FF7F50' }}>info@ta7leel.pro</strong>
+              <strong style={{ color: '#8C6429' }} dir="ltr">info@ta7leel.pro</strong>
             </p>
           </div>
         </div>

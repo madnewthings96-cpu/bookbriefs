@@ -39,5 +39,6 @@ test('the hero introduces the Arabic reading companion after its calls to action
   assert.ok(companionIndex > ctaIndex, 'the Arabic companion should follow the hero CTAs');
   assert.match(markup, /lang="ar" dir="rtl"/);
   assert.match(markup, /أهم الأفكار، نماذج ذهنية واضحة، وخطوات عملية قابلة للتطبيق/);
-  assert.match(markup, /src="\/images\/ta7leel-super-reader-v1\.png" alt=""/);
+  assert.match(markup, /data-brand="ta7leel-logo"/);
+  assert.doesNotMatch(markup, /ta7leel-super-reader-v1\.png/);
 });

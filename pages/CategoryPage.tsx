@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, BookOpen, Calculator } from 'lucide-react';
 import BookCard from '../components/BookCard';
 import Spinner from '../components/Spinner';
 import NotFoundPage from './NotFoundPage';
@@ -40,14 +41,22 @@ const CategoryPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[50vh] flex items-center justify-center">
+      <div
+        className="min-h-[50vh] bg-[#FAF8F3] flex items-center justify-center"
+        lang={isArabic ? 'ar' : 'en'}
+        dir={isArabic ? 'rtl' : 'ltr'}
+      >
         <Spinner />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50" dir={isArabic ? 'rtl' : 'ltr'}>
+    <div
+      className="min-h-screen bg-[#FAF8F3] text-[#061610]"
+      lang={isArabic ? 'ar' : 'en'}
+      dir={isArabic ? 'rtl' : 'ltr'}
+    >
       <StructuredData
         type="breadcrumb"
         items={[
@@ -57,42 +66,57 @@ const CategoryPage: React.FC = () => {
         ]}
       />
 
-      <section className="bg-white border-b border-gray-200">
+      <section className="relative overflow-hidden border-b border-[#123D2F]/10 bg-gradient-to-b from-[#FFFFFF] via-[#FAF8F3] to-[#F3EFE4]/70">
         <div className="container mx-auto px-4 py-10 md:py-14">
-          <p className="text-sm font-semibold uppercase tracking-wide text-orange-600">
-            {category.category}
-          </p>
-          <h1 className="mt-3 max-w-4xl text-3xl md:text-5xl font-bold text-gray-950 text-balance">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#123D2F] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#FAF8F3] shadow-sm">
+            <BookOpen className="h-3.5 w-3.5 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
+            <span>{category.category}</span>
+          </div>
+          <h1
+            className={`mt-4 max-w-4xl text-3xl md:text-5xl font-semibold tracking-tight text-[#061610] text-balance ${
+              isArabic ? 'font-arabic leading-snug' : 'font-serif leading-[1.08]'
+            }`}
+          >
             {isArabic ? category.arabicTitle : category.englishTitle}
           </h1>
-          <p className="mt-5 max-w-3xl text-base md:text-lg leading-8 text-gray-700">
+          <p className="mt-5 max-w-3xl text-base md:text-lg leading-8 text-[#4B5F57]">
             {description}
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              to={'/summaries/'}
-              className="inline-flex items-center rounded-lg bg-orange-500 px-4 py-2 font-semibold text-white hover:bg-orange-600 transition-colors"
+              to="/summaries/"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#123D2F] px-5 py-2.5 text-sm font-bold text-[#FAF8F3] shadow-[0_10px_24px_rgba(18,61,47,0.18)] transition-colors hover:bg-[#061610]"
             >
-              {isArabic ? 'تصفح كل الملخصات' : 'Browse all summaries'}
+              <span>{isArabic ? 'تصفح كل الملخصات' : 'Browse all summaries'}</span>
+              {isArabic ? (
+                <ArrowLeft className="h-4 w-4 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <ArrowRight className="h-4 w-4 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
+              )}
             </Link>
             <Link
-              to="/calculators"
-              className="inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-2 font-semibold text-gray-800 hover:border-orange-300 hover:text-orange-600 transition-colors"
+              to={isArabic ? '/ar/tools/position-size-calculator/' : '/calculators'}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#123D2F]/15 bg-[#FFFFFF] px-5 py-2.5 text-sm font-bold text-[#123D2F] transition-colors hover:border-[#C49552] hover:bg-[#F3EFE4]"
             >
-              {isArabic ? 'الأدوات والحاسبات' : 'Tools and calculators'}
+              <Calculator className="h-4 w-4 text-[#2F8A67]" strokeWidth={1.75} aria-hidden="true" />
+              <span>{isArabic ? 'الأدوات والحاسبات' : 'Tools and calculators'}</span>
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-8 md:py-10">
-        <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+      <section className="container mx-auto px-4 py-8 md:py-12">
+        <div className="mb-7 flex flex-col gap-2 md:flex-row md:items-end md:justify-between border-b border-[#123D2F]/10 pb-5">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2
+              className={`text-2xl md:text-3xl font-semibold text-[#061610] ${
+                isArabic ? 'font-arabic' : 'font-serif'
+              }`}
+            >
               {isArabic ? 'أفضل الملخصات في هذا التصنيف' : 'Top summaries in this category'}
             </h2>
-            <p className="mt-1 text-gray-600">
+            <p className="mt-1.5 text-sm font-medium text-[#4B5F57]">
               {isArabic
                 ? `${categoryBooks.length} ملخصاً مختاراً`
                 : `${categoryBooks.length} curated summaries`}
@@ -107,7 +131,7 @@ const CategoryPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="rounded-lg border border-gray-200 bg-white p-8 text-center text-gray-600">
+          <div className="rounded-2xl border border-[#123D2F]/10 bg-[#FFFFFF] p-10 text-center text-[#4B5F57] shadow-sm">
             {isArabic ? 'لا توجد ملخصات في هذا التصنيف حالياً.' : 'No summaries are available in this category yet.'}
           </div>
         )}

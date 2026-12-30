@@ -7,7 +7,6 @@ import {
   CalendarDays,
   Check,
   CheckCircle2,
-  Clock3,
   Flame,
   Library,
   Lock,
@@ -91,6 +90,7 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
   const nextMilestone = [1, 3, 5, 10, 20, 50, 100].find((target) => target > progress.current);
   const nextBooks = filteredUnreadBooks.slice(0, 12);
   const recentReadBooks = readBooks.slice(-6).reverse();
+  const ringAccentColor = rawPercentage >= 100 ? '#2F8A67' : '#C49552';
 
   const achievements = [
     { label: 'First summary', detail: 'Read 1 book', target: 1, unlocked: progress.current >= 1, icon: BookOpen },
@@ -168,39 +168,39 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#f7f0e6] px-4 py-12">
+      <div className="min-h-screen bg-[#FAF8F3] px-4 py-12 text-[#061610]">
         <div className="mx-auto grid min-h-[70vh] max-w-5xl items-center gap-8 lg:grid-cols-[1fr_0.86fr]">
           <div>
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-black uppercase tracking-[0.14em] text-orange-700 shadow-[inset_0_0_0_1px_rgba(249,115,22,0.12)]">
-              <Target className="h-3.5 w-3.5" aria-hidden="true" />
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#123D2F] ring-1 ring-[#C49552]/35 shadow-sm">
+              <Target className="h-3.5 w-3.5 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
               Reading challenge
             </p>
-            <h1 className="max-w-2xl text-4xl font-black tracking-tight text-gray-950 md:text-6xl">
+            <h1 className="max-w-2xl font-serif text-4xl font-semibold tracking-tight text-[#061610] md:text-6xl">
               Turn summaries into a visible reading habit.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-[#6f6558]">
+            <p className="mt-5 max-w-xl text-base leading-7 text-[#4B5F57]">
               Sign in to set a yearly target, mark summaries as read, and keep your next book visible.
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.06),0_24px_60px_rgba(89,69,45,0.16)]">
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-50 text-orange-600">
-              <BookOpen className="h-8 w-8" aria-hidden="true" />
+          <div className="rounded-2xl bg-[#FFFFFF] p-6 ring-1 ring-[#123D2F]/10 shadow-[0_1px_2px_rgba(6,22,16,0.05),0_24px_60px_rgba(18,61,47,0.12)]">
+            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F3EFE4] text-[#123D2F] ring-1 ring-[#C49552]/30">
+              <BookOpen className="h-8 w-8 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
             </div>
-            <h2 className="text-2xl font-black text-gray-950">Create your challenge</h2>
-            <p className="mt-2 text-sm leading-6 text-gray-600">
+            <h2 className="font-serif text-2xl font-semibold text-[#061610]">Create your challenge</h2>
+            <p className="mt-2 text-sm leading-6 text-[#4B5F57]">
               Your goal and completed books stay connected to your account.
             </p>
             <div className="mt-6 grid gap-3">
               <Link
                 to="/signup"
-                className="pressable inline-flex min-h-12 items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-red-500 px-5 py-3 text-sm font-black text-white shadow-[0_16px_34px_rgba(249,115,22,0.28)] transition-[transform,box-shadow] duration-200 hover:shadow-[0_20px_42px_rgba(249,115,22,0.34)]"
+                className="pressable inline-flex min-h-12 items-center justify-center rounded-xl bg-[#123D2F] px-5 py-3 text-sm font-bold text-[#FAF8F3] shadow-[0_14px_30px_rgba(18,61,47,0.22)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-[#061610] hover:shadow-[0_18px_36px_rgba(6,22,16,0.28)]"
               >
                 Sign up
               </Link>
               <Link
                 to="/login"
-                className="pressable inline-flex min-h-12 items-center justify-center rounded-xl bg-gray-100 px-5 py-3 text-sm font-black text-gray-800 transition-[background-color,color] duration-200 hover:bg-gray-950 hover:text-white"
+                className="pressable inline-flex min-h-12 items-center justify-center rounded-xl bg-[#F3EFE4] px-5 py-3 text-sm font-bold text-[#123D2F] ring-1 ring-[#123D2F]/10 transition-[background-color,color] duration-200 hover:bg-[#123D2F] hover:text-[#FAF8F3]"
               >
                 Log in
               </Link>
@@ -213,10 +213,10 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
 
   if (loading && !challenge) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+      <div className="flex min-h-screen items-center justify-center bg-[#FAF8F3] px-4">
         <div className="text-center">
-          <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-orange-100 border-t-orange-500"></div>
-          <p className="font-semibold text-gray-600">Loading your reading challenge...</p>
+          <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-[#123D2F]/15 border-t-[#123D2F]"></div>
+          <p className="font-semibold text-[#4B5F57]">Loading your reading challenge...</p>
         </div>
       </div>
     );
@@ -225,19 +225,19 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
   const PageElement = surface === 'dashboard' ? 'div' : 'main';
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-24">
-      <section className="border-b border-[#e5d8c7] bg-[#f7f0e6]">
+    <div className="min-h-screen bg-[#FAF8F3] pb-24 text-[#061610]">
+      <section className="border-b border-[#123D2F]/10 bg-gradient-to-b from-[#FFFFFF] via-[#FAF8F3] to-[#F3EFE4]">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[1fr_420px] lg:items-center">
             <div>
-              <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-black uppercase tracking-[0.14em] text-[#a75d37] shadow-[inset_0_0_0_1px_rgba(89,69,45,0.08)]">
-                <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#123D2F] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#FAF8F3] shadow-sm">
+                <CalendarDays className="h-3.5 w-3.5 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
                 {currentYear} Reading Challenge
               </p>
-              <h1 className="max-w-3xl text-4xl font-black tracking-tight text-gray-950 md:text-6xl">
+              <h1 className="max-w-3xl font-serif text-4xl font-semibold tracking-tight text-[#061610] md:text-6xl">
                 Keep your next summary in sight.
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-[#6f6558]">
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[#4B5F57]">
                 Set a target, mark summaries as read, and use the dashboard to choose the next book with less friction.
               </p>
 
@@ -248,7 +248,7 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
                       key={preset}
                       type="button"
                       onClick={() => openGoalModal(preset)}
-                      className="pressable inline-flex min-h-11 items-center rounded-xl bg-white px-4 py-2 text-sm font-black text-gray-800 shadow-[inset_0_0_0_1px_rgba(89,69,45,0.08),0_10px_24px_rgba(89,69,45,0.10)] transition-[background-color,color,transform] duration-200 hover:bg-gray-950 hover:text-white"
+                      className="pressable inline-flex min-h-11 items-center rounded-xl bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#123D2F] ring-1 ring-[#123D2F]/12 shadow-sm transition-[background-color,color,border-color,transform] duration-200 hover:bg-[#123D2F] hover:text-[#FAF8F3]"
                     >
                       {preset} books
                     </button>
@@ -257,31 +257,31 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
               )}
             </div>
 
-            <div className="rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.06),0_24px_60px_rgba(89,69,45,0.16)]">
+            <div className="rounded-2xl bg-[#FFFFFF] p-5 ring-1 ring-[#123D2F]/10 shadow-[0_1px_2px_rgba(6,22,16,0.05),0_24px_60px_rgba(18,61,47,0.12)]">
               {challenge ? (
                 <>
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-sm font-bold text-gray-500">Progress</p>
-                      <p className="mt-1 text-4xl font-black tracking-tight text-gray-950">
+                      <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#8C6429]">Progress</p>
+                      <p className="mt-1 text-4xl font-black tracking-tight tabular-nums text-[#061610]">
                         {progress.current}
-                        <span className="text-gray-300">/{progress.goal}</span>
+                        <span className="text-[#123D2F]/25">/{progress.goal}</span>
                       </p>
                     </div>
                     <div
                       className="grid h-28 w-28 place-items-center rounded-full"
-                      style={{ background: `conic-gradient(#f97316 ${displayPercentage * 3.6}deg, #f1f5f9 0deg)` }}
+                      style={{ background: `conic-gradient(${ringAccentColor} ${displayPercentage * 3.6}deg, #F3EFE4 0deg)` }}
                       aria-label={`${Math.round(displayPercentage)} percent complete`}
                     >
-                      <div className="grid h-20 w-20 place-items-center rounded-full bg-white text-center">
-                        <span className="text-2xl font-black tabular-nums text-gray-950">{Math.round(displayPercentage)}%</span>
+                      <div className="grid h-20 w-20 place-items-center rounded-full bg-[#FFFFFF] text-center shadow-inner">
+                        <span className="text-2xl font-black tabular-nums text-[#123D2F]">{Math.round(displayPercentage)}%</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-5 h-3 overflow-hidden rounded-full bg-gray-100">
+                  <div className="mt-5 h-3 overflow-hidden rounded-full bg-[#F3EFE4]">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-orange-500 to-red-500 transition-[width] duration-500"
+                      className="h-full rounded-full bg-gradient-to-r from-[#C49552] via-[#2F8A67] to-[#123D2F] transition-[width] duration-500"
                       style={{ width: `${displayPercentage}%` }}
                     />
                   </div>
@@ -296,52 +296,52 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
                     <button
                       type="button"
                       onClick={() => openGoalModal()}
-                      className="pressable inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gray-950 px-4 py-2 text-sm font-black text-white transition-[background-color,transform] duration-200 hover:bg-orange-600"
+                      className="pressable inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#123D2F] px-4 py-2 text-sm font-bold text-[#FAF8F3] transition-[background-color,transform] duration-200 hover:bg-[#061610]"
                     >
-                      <Pencil className="h-4 w-4" aria-hidden="true" />
+                      <Pencil className="h-4 w-4 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
                       Update goal
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowDeleteConfirm(true)}
-                      className="pressable inline-flex min-h-11 items-center justify-center rounded-xl bg-red-50 px-4 py-2 text-sm font-black text-red-700 transition-[background-color,transform] duration-200 hover:bg-red-100"
+                      className="pressable inline-flex min-h-11 items-center justify-center rounded-xl bg-red-50 px-4 py-2 text-sm font-bold text-red-700 transition-[background-color,transform] duration-200 hover:bg-red-100"
                       aria-label="Delete reading challenge"
                     >
-                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      <Trash2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                     </button>
                   </div>
                 </>
               ) : challengeLoadError ? (
                 <div className="py-3" role="alert">
                   <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
-                    <Target className="h-7 w-7" aria-hidden="true" />
+                    <Target className="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
                   </div>
-                  <h2 className="text-2xl font-black text-gray-950">Your challenge is unavailable</h2>
-                  <p className="mt-2 text-sm leading-6 text-gray-600">We couldn&apos;t confirm your current challenge. Retry before creating a new goal.</p>
+                  <h2 className="font-serif text-2xl font-semibold text-[#061610]">Your challenge is unavailable</h2>
+                  <p className="mt-2 text-sm leading-6 text-[#4B5F57]">We couldn&apos;t confirm your current challenge. Retry before creating a new goal.</p>
                   <button
                     type="button"
                     onClick={refreshChallenge}
-                    className="pressable mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gray-950 px-5 py-3 text-sm font-black text-white"
+                    className="pressable mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#123D2F] px-5 py-3 text-sm font-bold text-[#FAF8F3] hover:bg-[#061610]"
                   >
                     Try again
                   </button>
                 </div>
               ) : (
                 <div className="py-3">
-                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-600">
-                    <Target className="h-7 w-7" aria-hidden="true" />
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F3EFE4] text-[#C49552] ring-1 ring-[#C49552]/30">
+                    <Target className="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
                   </div>
-                  <h2 className="text-2xl font-black text-gray-950">Set your target</h2>
-                  <p className="mt-2 text-sm leading-6 text-gray-600">
+                  <h2 className="font-serif text-2xl font-semibold text-[#061610]">Set your target</h2>
+                  <p className="mt-2 text-sm leading-6 text-[#4B5F57]">
                     Choose a number that feels useful. You can update it later.
                   </p>
                   <button
                     type="button"
                     onClick={() => openGoalModal(12)}
-                    className="pressable mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 px-5 py-3 text-sm font-black text-white shadow-[0_16px_34px_rgba(249,115,22,0.28)] transition-[transform,box-shadow] duration-200 hover:shadow-[0_20px_42px_rgba(249,115,22,0.34)]"
+                    className="pressable mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#123D2F] px-5 py-3 text-sm font-bold text-[#FAF8F3] shadow-[0_14px_30px_rgba(18,61,47,0.22)] transition-[background-color,transform,box-shadow] duration-200 hover:bg-[#061610] hover:shadow-[0_18px_36px_rgba(6,22,16,0.28)]"
                   >
                     Start challenge
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
                   </button>
                 </div>
               )}
@@ -354,27 +354,27 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
         {challengeLoadError && (
           <div className="mb-6 flex flex-wrap items-start justify-between gap-3 rounded-2xl bg-red-50 p-4 text-sm font-semibold text-red-700 ring-1 ring-red-100" role="alert">
             <div className="flex items-start gap-3">
-              <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <X className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <div>
                 <p>{challengeLoadError}</p>
                 <p className="mt-1 font-medium text-red-600">Your visible challenge data remains available. Retry to sync the latest state.</p>
               </div>
             </div>
-            <button type="button" onClick={refreshChallenge} className="min-h-11 rounded-xl bg-white px-4 py-2 font-black text-red-700 ring-1 ring-red-200 hover:bg-red-100">
+            <button type="button" onClick={refreshChallenge} className="min-h-11 rounded-xl bg-white px-4 py-2 font-bold text-red-700 ring-1 ring-red-200 hover:bg-red-100">
               Try again
             </button>
           </div>
         )}
 
         {loading && challenge && (
-          <p className="mb-6 rounded-xl bg-orange-50 px-4 py-3 text-sm font-semibold text-orange-800" role="status">
+          <p className="mb-6 rounded-xl bg-[#F3EFE4] px-4 py-3 text-sm font-semibold text-[#123D2F] ring-1 ring-[#C49552]/30" role="status">
             Refreshing your reading challenge…
           </p>
         )}
 
         {error && (
           <div className="mb-6 flex items-start gap-3 rounded-2xl bg-red-50 p-4 text-sm font-semibold text-red-700 ring-1 ring-red-100">
-            <X className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <X className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             {error}
           </div>
         )}
@@ -382,13 +382,13 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
         {challenge && (
           <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]">
             <div className="space-y-6">
-              <section className="rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_16px_36px_rgba(17,24,39,0.07)] ring-1 ring-gray-950/5">
+              <section className="rounded-2xl bg-[#FFFFFF] p-5 shadow-[0_1px_2px_rgba(6,22,16,0.04),0_14px_32px_rgba(18,61,47,0.06)] ring-1 ring-[#123D2F]/10">
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-xl font-black text-gray-950">Milestones</h2>
-                    <p className="mt-1 text-sm text-gray-500">{earnedAchievementCount} of {achievements.length} unlocked</p>
+                    <h2 className="font-serif text-xl font-semibold text-[#061610]">Milestones</h2>
+                    <p className="mt-1 text-sm text-[#4B5F57]">{earnedAchievementCount} of {achievements.length} unlocked</p>
                   </div>
-                  <Award className="h-5 w-5 text-orange-600" aria-hidden="true" />
+                  <Award className="h-5 w-5 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
@@ -399,32 +399,40 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
                         key={achievement.label}
                         className={`flex items-center gap-3 rounded-2xl p-3 ring-1 transition-[background-color,opacity] duration-200 ${
                           achievement.unlocked
-                            ? 'bg-orange-50 ring-orange-100'
-                            : 'bg-gray-50 opacity-70 ring-gray-950/5'
+                            ? 'bg-[#F3EFE4] ring-[#C49552]/40'
+                            : 'bg-[#FAF8F3] opacity-70 ring-[#123D2F]/10'
                         }`}
                       >
-                        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${achievement.unlocked ? 'bg-white text-orange-600' : 'bg-white text-gray-400'}`}>
-                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        <span
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+                            achievement.unlocked
+                              ? 'bg-[#123D2F] text-[#C49552] shadow-sm'
+                              : 'bg-[#FFFFFF] text-[#4B5F57]/60 ring-1 ring-[#123D2F]/10'
+                          }`}
+                        >
+                          <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-sm font-black text-gray-950">{achievement.label}</span>
-                          <span className="block text-xs font-semibold text-gray-500">{achievement.detail}</span>
+                          <span className="block text-sm font-bold text-[#061610]">{achievement.label}</span>
+                          <span className="block text-xs font-medium text-[#4B5F57]">{achievement.detail}</span>
                         </span>
-                        {achievement.unlocked && <CheckCircle2 className="ms-auto h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />}
+                        {achievement.unlocked && (
+                          <CheckCircle2 className="ms-auto h-5 w-5 shrink-0 text-[#2F8A67]" strokeWidth={1.75} aria-hidden="true" />
+                        )}
                       </div>
                     );
                   })}
                 </div>
               </section>
 
-              <section className="rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_16px_36px_rgba(17,24,39,0.07)] ring-1 ring-gray-950/5">
+              <section className="rounded-2xl bg-[#FFFFFF] p-5 shadow-[0_1px_2px_rgba(6,22,16,0.04),0_14px_32px_rgba(18,61,47,0.06)] ring-1 ring-[#123D2F]/10">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                    <Check className="h-5 w-5" aria-hidden="true" />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2F8A67]/12 text-[#2F8A67]">
+                    <Check className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-black text-gray-950">Read shelf</h2>
-                    <p className="text-sm text-gray-500">{readBooks.length} completed summaries</p>
+                    <h2 className="font-serif text-xl font-semibold text-[#061610]">Read shelf</h2>
+                    <p className="text-sm text-[#4B5F57]">{readBooks.length} completed summaries</p>
                   </div>
                 </div>
 
@@ -436,53 +444,53 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
                           <img
                             src={book.coverImageUrl}
                             alt={book.title}
-                            className="aspect-[2/3] w-full rounded-xl object-cover shadow-[0_10px_22px_rgba(17,24,39,0.14)] transition-transform duration-200 group-hover:-translate-y-1"
+                            className="aspect-[2/3] w-full rounded-xl object-cover shadow-[0_10px_22px_rgba(6,22,16,0.14)] transition-transform duration-200 group-hover:-translate-y-1"
                             loading="lazy"
                           />
                         </Link>
                         <button
                           type="button"
                           onClick={() => handleUnmarkRead(book.id)}
-                          className={`pressable absolute end-1.5 top-1.5 flex items-center justify-center rounded-xl bg-emerald-500 text-white shadow-[0_10px_22px_rgba(17,24,39,0.18)] transition-[background-color,transform] duration-200 hover:bg-red-500 ${surface === 'dashboard' ? 'h-11 w-11' : 'h-8 w-8'}`}
+                          className={`pressable absolute end-1.5 top-1.5 flex items-center justify-center rounded-xl bg-[#2F8A67] text-white shadow-[0_10px_22px_rgba(6,22,16,0.18)] transition-[background-color,transform] duration-200 hover:bg-red-600 ${surface === 'dashboard' ? 'min-h-11 h-11 w-11' : 'h-8 w-8'}`}
                           aria-label={`Mark ${book.title} as unread`}
                         >
-                          <Check className="h-4 w-4" aria-hidden="true" />
+                          <Check className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                         </button>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-2xl bg-gray-50 p-4 text-sm leading-6 text-gray-600">
+                  <div className="rounded-2xl bg-[#FAF8F3] p-4 text-sm leading-6 text-[#4B5F57] ring-1 ring-[#123D2F]/8">
                     Mark your first summary as read and it will appear here.
                   </div>
                 )}
               </section>
             </div>
 
-            <section className="rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_16px_36px_rgba(17,24,39,0.07)] ring-1 ring-gray-950/5">
+            <section className="rounded-2xl bg-[#FFFFFF] p-5 shadow-[0_1px_2px_rgba(6,22,16,0.04),0_14px_32px_rgba(18,61,47,0.06)] ring-1 ring-[#123D2F]/10">
               <div className="mb-5 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
                 <div>
-                  <h2 className="text-2xl font-black text-gray-950">Choose your next summary</h2>
-                  <p className="mt-1 text-sm text-gray-500">
+                  <h2 className="font-serif text-2xl font-semibold text-[#061610]">Choose your next summary</h2>
+                  <p className="mt-1 text-sm text-[#4B5F57]">
                     {nextMilestone ? `${nextMilestone - progress.current} more to reach ${nextMilestone}.` : 'Every new summary extends your streak.'}
                   </p>
                 </div>
 
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <div className="relative">
-                    <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+                    <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5F57]" strokeWidth={1.75} aria-hidden="true" />
                     <input
                       type="search"
                       value={query}
                       onChange={(event) => setQuery(event.target.value)}
                       placeholder="Search books"
-                      className="h-11 w-full rounded-xl bg-gray-50 ps-10 pe-3 text-sm font-semibold text-gray-900 outline-none ring-1 ring-gray-950/5 transition-[background-color,box-shadow] duration-200 placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-orange-300 sm:w-56"
+                      className="h-11 w-full rounded-xl bg-[#FAF8F3] ps-10 pe-3 text-sm font-semibold text-[#061610] outline-none ring-1 ring-[#123D2F]/12 transition-[background-color,box-shadow] duration-200 placeholder:text-[#4B5F57]/70 focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#2F8A67]/40 sm:w-56"
                     />
                   </div>
                   <select
                     value={categoryFilter}
                     onChange={(event) => setCategoryFilter(event.target.value)}
-                    className="h-11 rounded-xl bg-gray-50 px-3 text-sm font-semibold text-gray-900 outline-none ring-1 ring-gray-950/5 transition-[background-color,box-shadow] duration-200 focus:bg-white focus:ring-2 focus:ring-orange-300"
+                    className="h-11 rounded-xl bg-[#FAF8F3] px-3 text-sm font-semibold text-[#061610] outline-none ring-1 ring-[#123D2F]/12 transition-[background-color,box-shadow] duration-200 focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#2F8A67]/40"
                     aria-label="Filter by category"
                   >
                     {categories.map((category) => (
@@ -505,10 +513,10 @@ const ReadingChallengePage: React.FC<ReadingChallengePageProps> = ({ surface = '
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl bg-gray-50 p-8 text-center">
-                  <Library className="mx-auto mb-3 h-8 w-8 text-gray-400" aria-hidden="true" />
-                  <h3 className="text-lg font-black text-gray-950">No books match this filter</h3>
-                  <p className="mt-1 text-sm text-gray-500">Clear search or choose another category.</p>
+                <div className="rounded-2xl bg-[#FAF8F3] p-8 text-center ring-1 ring-[#123D2F]/8">
+                  <Library className="mx-auto mb-3 h-8 w-8 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
+                  <h3 className="font-serif text-lg font-semibold text-[#061610]">No books match this filter</h3>
+                  <p className="mt-1 text-sm text-[#4B5F57]">Clear search or choose another category.</p>
                 </div>
               )}
             </section>
@@ -556,9 +564,9 @@ interface MetricProps {
 }
 
 const Metric: React.FC<MetricProps> = ({ label, value }) => (
-  <div className="rounded-xl bg-gray-50 p-3 text-center">
-    <p className="text-xl font-black tabular-nums text-gray-950">{value}</p>
-    <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-gray-400">{label}</p>
+  <div className="rounded-xl bg-[#FAF8F3] p-3 text-center ring-1 ring-[#123D2F]/10">
+    <p className="text-xl font-black tabular-nums text-[#123D2F]">{value}</p>
+    <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#4B5F57]">{label}</p>
   </div>
 );
 
@@ -572,7 +580,7 @@ interface BookChallengeCardProps {
 const BookChallengeCard: React.FC<BookChallengeCardProps> = ({ book, isRead, surface, onToggle }) => (
   <div className="group">
     <div className="relative">
-      <Link to={getBookSummaryHref(book, surface)} className="block overflow-hidden rounded-xl bg-gray-100 shadow-[0_10px_24px_rgba(17,24,39,0.12)]">
+      <Link to={getBookSummaryHref(book, surface)} className="block overflow-hidden rounded-xl bg-[#F3EFE4] shadow-[0_10px_24px_rgba(6,22,16,0.10)] ring-1 ring-[#123D2F]/10">
         <img
           src={book.coverImageUrl}
           alt={book.title}
@@ -583,17 +591,17 @@ const BookChallengeCard: React.FC<BookChallengeCardProps> = ({ book, isRead, sur
       <button
         type="button"
         onClick={onToggle}
-        className={`pressable absolute end-2 top-2 flex items-center justify-center rounded-xl shadow-[0_10px_22px_rgba(17,24,39,0.18)] transition-[background-color,color,transform] duration-200 ${surface === 'dashboard' ? 'h-11 w-11' : 'h-9 w-9'} ${
-          isRead ? 'bg-emerald-500 text-white hover:bg-red-500' : 'bg-white text-gray-500 hover:bg-emerald-500 hover:text-white'
+        className={`pressable absolute end-2 top-2 flex items-center justify-center rounded-xl shadow-[0_10px_22px_rgba(6,22,16,0.18)] transition-[background-color,color,transform] duration-200 ${surface === 'dashboard' ? 'min-h-11 h-11 w-11' : 'h-9 w-9'} ${
+          isRead ? 'bg-[#2F8A67] text-white hover:bg-red-600' : 'bg-[#FFFFFF] text-[#4B5F57] hover:bg-[#2F8A67] hover:text-white'
         }`}
         aria-label={isRead ? `Mark ${book.title} as unread` : `Mark ${book.title} as read`}
       >
-        {isRead ? <Check className="h-4 w-4" aria-hidden="true" /> : <CheckCircle2 className="h-4 w-4" aria-hidden="true" />}
+        {isRead ? <Check className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" /> : <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />}
       </button>
     </div>
     <Link to={getBookSummaryHref(book, surface)} className="mt-3 block">
-      <h3 className="line-clamp-2 text-sm font-black leading-5 text-gray-950 transition-colors duration-200 group-hover:text-orange-600">{book.title}</h3>
-      <p className="mt-1 line-clamp-1 text-xs font-semibold text-gray-500">{book.author}</p>
+      <h3 className="line-clamp-2 text-sm font-bold leading-5 text-[#061610] transition-colors duration-200 group-hover:text-[#2F8A67]">{book.title}</h3>
+      <p className="mt-1 line-clamp-1 text-xs font-medium text-[#4B5F57]">{book.author}</p>
     </Link>
   </div>
 );
@@ -625,20 +633,20 @@ const GoalModal: React.FC<GoalModalProps> = ({
   const dialogRef = useModalDialog({ open: true, onClose, initialFocusRef: goalInputRef });
 
   return (
-  <div className="fixed inset-0 z-[70] flex items-center justify-center bg-gray-950/45 p-4 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="reading-goal-modal-title" tabIndex={-1} className="w-full max-w-md rounded-2xl bg-white p-6 shadow-[0_24px_70px_rgba(17,24,39,0.24)]">
+  <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#061610]/50 p-4 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="reading-goal-modal-title" tabIndex={-1} className="w-full max-w-md rounded-2xl bg-[#FFFFFF] p-6 ring-1 ring-[#123D2F]/12 shadow-[0_24px_70px_rgba(6,22,16,0.28)]">
       <div className="mb-5 flex items-start justify-between gap-4">
         <div>
-          <h3 id="reading-goal-modal-title" className="text-2xl font-black text-gray-950">{challengeGoal ? 'Update your goal' : 'Set your reading goal'}</h3>
-          <p className="mt-2 text-sm leading-6 text-gray-600">How many summaries do you want to finish in {currentYear}?</p>
+          <h3 id="reading-goal-modal-title" className="font-serif text-2xl font-semibold text-[#061610]">{challengeGoal ? 'Update your goal' : 'Set your reading goal'}</h3>
+          <p className="mt-2 text-sm leading-6 text-[#4B5F57]">How many summaries do you want to finish in {currentYear}?</p>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="pressable flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-500 transition-[background-color,color] duration-200 hover:bg-gray-950 hover:text-white"
+          className="pressable flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF8F3] text-[#4B5F57] ring-1 ring-[#123D2F]/10 transition-[background-color,color] duration-200 hover:bg-[#123D2F] hover:text-[#FAF8F3]"
           aria-label="Close goal modal"
         >
-          <X className="h-4 w-4" aria-hidden="true" />
+          <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         </button>
       </div>
 
@@ -648,7 +656,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
         </div>
       )}
 
-      <label className="mb-2 block text-sm font-black text-gray-900" htmlFor="reading-goal">
+      <label className="mb-2 block text-sm font-bold text-[#123D2F]" htmlFor="reading-goal">
         Goal
       </label>
       <input
@@ -665,7 +673,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
           }
         }}
         placeholder={challengeGoal ? String(challengeGoal) : '12'}
-        className="h-12 w-full rounded-xl bg-gray-50 px-4 text-base font-bold text-gray-950 outline-none ring-1 ring-gray-950/5 transition-[background-color,box-shadow] duration-200 focus:bg-white focus:ring-2 focus:ring-orange-300"
+        className="h-12 w-full rounded-xl bg-[#FAF8F3] px-4 text-base font-bold text-[#061610] outline-none ring-1 ring-[#123D2F]/12 transition-[background-color,box-shadow] duration-200 focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#2F8A67]/40"
         min="1"
         max="1000"
         ref={goalInputRef}
@@ -678,7 +686,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
             key={preset}
             type="button"
             onClick={() => setGoalInput(String(preset))}
-            className="pressable min-h-10 rounded-xl bg-gray-100 px-3 py-2 text-sm font-black text-gray-700 transition-[background-color,color] duration-200 hover:bg-gray-950 hover:text-white"
+            className="pressable min-h-10 rounded-xl bg-[#F3EFE4] px-3 py-2 text-sm font-bold text-[#123D2F] transition-[background-color,color] duration-200 hover:bg-[#123D2F] hover:text-[#FAF8F3]"
           >
             {preset}
           </button>
@@ -690,7 +698,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
           type="button"
           onClick={onClose}
           disabled={isSubmitting}
-          className="pressable min-h-12 rounded-xl bg-gray-100 px-4 py-3 text-sm font-black text-gray-700 transition-[background-color,color] duration-200 hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
+          className="pressable min-h-12 rounded-xl bg-[#F3EFE4] px-4 py-3 text-sm font-bold text-[#123D2F] transition-[background-color,color] duration-200 hover:bg-[#E7E0CE] disabled:cursor-not-allowed disabled:opacity-50"
         >
           Cancel
         </button>
@@ -698,7 +706,7 @@ const GoalModal: React.FC<GoalModalProps> = ({
           type="button"
           onClick={onSubmit}
           disabled={!goalInput || parseInt(goalInput, 10) <= 0 || isSubmitting}
-          className="pressable inline-flex min-h-12 items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-red-500 px-4 py-3 text-sm font-black text-white transition-[opacity,box-shadow] duration-200 hover:shadow-[0_16px_34px_rgba(249,115,22,0.28)] disabled:cursor-not-allowed disabled:opacity-50"
+          className="pressable inline-flex min-h-12 items-center justify-center rounded-xl bg-[#123D2F] px-4 py-3 text-sm font-bold text-[#FAF8F3] transition-[background-color,opacity,box-shadow] duration-200 hover:bg-[#061610] hover:shadow-[0_14px_30px_rgba(18,61,47,0.22)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? 'Saving...' : challengeGoal ? 'Update' : 'Set goal'}
         </button>
@@ -721,13 +729,13 @@ const DeleteChallengeModal: React.FC<DeleteChallengeModalProps> = ({ currentYear
   const dialogRef = useModalDialog({ open: true, onClose, initialFocusRef: cancelButtonRef });
 
   return (
-  <div className="fixed inset-0 z-[70] flex items-center justify-center bg-gray-950/45 p-4 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="delete-challenge-modal-title" tabIndex={-1} className="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-[0_24px_70px_rgba(17,24,39,0.24)]">
+  <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#061610]/50 p-4 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="delete-challenge-modal-title" tabIndex={-1} className="w-full max-w-md rounded-2xl bg-[#FFFFFF] p-6 text-center ring-1 ring-[#123D2F]/12 shadow-[0_24px_70px_rgba(6,22,16,0.28)]">
       <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
-        <Trash2 className="h-7 w-7" aria-hidden="true" />
+        <Trash2 className="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
       </div>
-      <h3 id="delete-challenge-modal-title" className="text-2xl font-black text-gray-950">Delete challenge?</h3>
-      <p className="mt-2 text-sm leading-6 text-gray-600">
+      <h3 id="delete-challenge-modal-title" className="font-serif text-2xl font-semibold text-[#061610]">Delete challenge?</h3>
+      <p className="mt-2 text-sm leading-6 text-[#4B5F57]">
         This will delete your {currentYear} reading challenge and progress. This action cannot be undone.
       </p>
 
@@ -743,7 +751,7 @@ const DeleteChallengeModal: React.FC<DeleteChallengeModalProps> = ({ currentYear
           type="button"
           onClick={onClose}
           disabled={isSubmitting}
-          className="pressable min-h-12 rounded-xl bg-gray-100 px-4 py-3 text-sm font-black text-gray-700 transition-[background-color,color] duration-200 hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
+          className="pressable min-h-12 rounded-xl bg-[#F3EFE4] px-4 py-3 text-sm font-bold text-[#123D2F] transition-[background-color,color] duration-200 hover:bg-[#E7E0CE] disabled:cursor-not-allowed disabled:opacity-50"
         >
           Cancel
         </button>
@@ -751,7 +759,7 @@ const DeleteChallengeModal: React.FC<DeleteChallengeModalProps> = ({ currentYear
           type="button"
           onClick={onDelete}
           disabled={isSubmitting}
-          className="pressable min-h-12 rounded-xl bg-red-600 px-4 py-3 text-sm font-black text-white transition-[background-color,opacity] duration-200 hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="pressable min-h-12 rounded-xl bg-red-600 px-4 py-3 text-sm font-bold text-white transition-[background-color,opacity] duration-200 hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? 'Deleting...' : 'Delete'}
         </button>

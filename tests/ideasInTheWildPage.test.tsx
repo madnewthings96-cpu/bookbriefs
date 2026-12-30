@@ -59,8 +59,9 @@ test('ideas page visual system remains responsive and motion-safe', async () => 
     assert.fail('IdeasInTheWildPage.css must define the page visual system');
   }
 
-  assert.match(styles, /--wild-electric:\s*#3157ff/i);
-  assert.match(styles, /font-family:\s*['"]?Bricolage Grotesque/i);
+  assert.match(styles, /--wild-forest:\s*#123d2f/i);
+  assert.match(styles, /font-family:\s*['"]?Newsreader/i);
+  assert.doesNotMatch(styles, /#3157ff|#d7ff64|Bricolage Grotesque/i);
   assert.match(styles, /@media\s*\(max-width:\s*720px\)/i);
   assert.match(styles, /prefers-reduced-motion/);
   assert.doesNotMatch(styles, /transition:\s*all/i);

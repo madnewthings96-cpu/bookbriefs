@@ -1,8 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
 @import './arabic-fonts.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Self-hosted Amiri alias for Arabic editorial prose (font-arabic-serif & summary prose) */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/Amiri-400-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/Amiri-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/Amiri-700-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/Amiri-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @font-face {
   font-family: 'Ta7leel Arabic';
@@ -12,8 +45,21 @@
   font-display: swap;
 }
 
+/* Global Arabic UI typography — IBM Plex Sans Arabic across RTL & Arabic UI contexts */
+[dir='rtl'],
+:lang(ar),
+body.rtl {
+  font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+[dir='rtl'] :is(h1, h2, h3, h4, h5, h6, button, input, select, textarea, label, a, p, li):not([lang='en']):not(.font-arabic-serif),
+:lang(ar) :is(h1, h2, h3, h4, h5, h6, button, input, select, textarea, label, a, p, li):not([lang='en']):not(.font-arabic-serif) {
+  font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
 .summary-redesign[lang='ar'], .arabic-library {
-  font-family: 'Ta7leel Arabic UI', 'Ta7leel Arabic', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', 'Ta7leel Arabic UI', 'Ta7leel Arabic', sans-serif;
   text-align: start;
 }
 .summary-redesign[lang='ar'] :is(h1, h2, h3, h4, p, a, button),
@@ -58,7 +104,7 @@
 .summary-redesign[lang='ar'] #key-takeaways article p { padding-block-start: 0; }
 .summary-redesign[lang='ar'] #quick-brief > [aria-hidden='true'] { left: auto; right: 0; }
 .summary-redesign[lang='ar'] aside a { line-height: 1.85; }
-.summary-redesign[lang='ar'] .summary-language-switch a[lang='en'] { font-family: 'Lato', sans-serif; }
+.summary-redesign[lang='ar'] .summary-language-switch a[lang='en'] { font-family: 'Plus Jakarta Sans', sans-serif; }
 .summary-redesign[lang='ar'] .summary-references section a {
   line-height: 1.9;
   overflow-wrap: anywhere;
@@ -89,15 +135,15 @@
   display: none;
 }
 
-/* Mobile bottom navigation — a pocket-sized forest canopy. */
+/* Mobile bottom navigation — Option A Sharpened Editorial Forest canopy. */
 .mobile-bottom-nav--forest {
   background:
     linear-gradient(115deg, rgba(255, 255, 255, 0.08), transparent 42%),
-    linear-gradient(135deg, #304529 0%, #4a6741 100%);
+    linear-gradient(135deg, #061610 0%, #123D2F 58%, #1B523F 100%);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 2px 4px rgba(20, 42, 24, 0.12),
-    0 16px 36px -14px rgba(21, 50, 27, 0.62);
+    0 0 0 1px rgba(196, 149, 82, 0.18),
+    0 2px 4px rgba(6, 22, 16, 0.16),
+    0 16px 36px -14px rgba(6, 22, 16, 0.65);
 }
 
 .mobile-bottom-nav--forest::after {
@@ -154,37 +200,45 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #123D2F 0%, #1E5B46 100%);
   cursor: pointer;
-  border: 4px solid white;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+  border: 4px solid #FAF8F3;
+  box-shadow: 0 2px 8px rgba(18, 61, 47, 0.35);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .slider-thumb::-webkit-slider-thumb:hover {
   transform: scale(1.1);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5);
+  box-shadow: 0 4px 12px rgba(18, 61, 47, 0.48);
 }
 
 .slider-thumb::-moz-range-thumb {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #123D2F 0%, #1E5B46 100%);
   cursor: pointer;
-  border: 4px solid white;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+  border: 4px solid #FAF8F3;
+  box-shadow: 0 2px 8px rgba(18, 61, 47, 0.35);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .slider-thumb::-moz-range-thumb:hover {
   transform: scale(1.1);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5);
+  box-shadow: 0 4px 12px rgba(18, 61, 47, 0.48);
 }
 
 /* Base styles */
 @layer base {
   :root {
+    --ta7leel-forest: #123D2F;
+    --ta7leel-forest-deep: #061610;
+    --ta7leel-canvas: #FAF8F3;
+    --ta7leel-parchment: #F3EFE4;
+    --ta7leel-paper: #FFFFFF;
+    --ta7leel-brass: #C49552;
+    --ta7leel-emerald: #2F8A67;
+    --ta7leel-border: rgba(18, 61, 47, 0.10);
     --color-1: 0 100% 63%;
     --color-2: 270 100% 63%;
     --color-3: 210 100% 63%;
@@ -293,17 +347,18 @@
 
   .reader-mode .prose blockquote {
     font-style: italic;
-    color: #4A5568;
-    border-left-color: #FF7F50;
-    background-color: #F7FAFC;
+    color: #1F3B30;
+    border-left-color: var(--ta7leel-brass);
+    background-color: var(--ta7leel-parchment);
     padding: 1.5rem;
     margin: 2rem 0;
     border-radius: 0.5rem;
   }
 
   body {
-    background-color: #ffffff;
-    color: #111827;
+    background-color: var(--ta7leel-canvas);
+    color: #12261F;
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   }
 
   html {
@@ -371,11 +426,11 @@
     0%,
     70%,
     100% {
-      filter: drop-shadow(0 0 0 rgba(255, 127, 80, 0));
+      filter: drop-shadow(0 0 0 rgba(18, 61, 47, 0));
     }
 
     82% {
-      filter: drop-shadow(0 8px 14px rgba(255, 127, 80, 0.18));
+      filter: drop-shadow(0 8px 14px rgba(18, 61, 47, 0.18));
     }
   }
 
@@ -442,29 +497,29 @@
     text-align: right;
   }
 
-  /* Arabic-specific button style using Amiri */
+  /* Arabic-specific button style */
   .arabic-btn {
-    font-family: 'Amiri', serif;
+    font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
     font-weight: 700;
-    font-size: 1.125rem;
-    /* ~18px */
-    line-height: 1.2;
+    font-size: 1rem;
+    line-height: 1.3;
+    letter-spacing: normal;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   /* Brand button for calculators */
   .calculator-button {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    color: #fff;
-    background: linear-gradient(120deg, #a75d37 0%, #8f4f2f 100%);
-    border: none;
+    letter-spacing: 0.01em;
+    color: var(--ta7leel-canvas);
+    background: linear-gradient(120deg, var(--ta7leel-forest) 0%, #1C5642 100%);
+    border: 1px solid rgba(196, 149, 82, 0.32);
     border-radius: 999px;
     box-shadow:
-      0 20px 35px rgba(167, 93, 55, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      0 18px 32px rgba(18, 61, 47, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
     position: relative;
     overflow: hidden;
     transition: transform 200ms ease, box-shadow 200ms ease;
@@ -474,7 +529,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.1));
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.08));
     transform: translateX(-100%);
     opacity: 0;
     transition: transform 400ms ease, opacity 200ms ease;
@@ -484,8 +539,8 @@
   .calculator-button:focus-visible {
     transform: translateY(-2px);
     box-shadow:
-      0 25px 40px rgba(167, 93, 55, 0.34),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      0 22px 38px rgba(18, 61, 47, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
   }
 
   .calculator-button:hover::after,
@@ -496,7 +551,7 @@
 
   .calculator-button:active {
     transform: translateY(0);
-    box-shadow: 0 15px 30px rgba(167, 93, 55, 0.24);
+    box-shadow: 0 12px 24px rgba(18, 61, 47, 0.22);
   }
 
   body.rtl .prose {
@@ -505,7 +560,7 @@
   }
 
   body.rtl .prose blockquote {
-    border-right: 0.25rem solid #FF7F50;
+    border-right: 0.25rem solid var(--ta7leel-brass);
     border-left: none;
     padding-right: 1rem;
     padding-left: 0;
@@ -527,10 +582,6 @@
 
   body.rtl .space-x-4> :not([hidden])~ :not([hidden]) {
     --tw-space-x-reverse: 1;
-  }
-
-  body {
-    color: #1A2E24;
   }
 
   /* Custom scrollbar */
@@ -755,16 +806,6 @@
   animation: scaleIn 0.2s ease-out;
 }
 
-/* Button Font - Bricolage Grotesque */
-.btn-text,
-button,
-a.inline-flex,
-.button,
-a[class*="inline-flex"],
-Link {
-  font-family: 'Bricolage Grotesque', sans-serif !important;
-}
-
 /* Loading Animation */
 .loader {
   position: absolute;
@@ -838,7 +879,7 @@ Link {
 #loading-screen {
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(circle farthest-corner at center, #3C4B57 0%, #1C262B 100%);
+  background-image: radial-gradient(circle farthest-corner at center, #123D2F 0%, #061610 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -951,12 +992,12 @@ Link {
   padding: 0.75rem 1rem;
   border-radius: 24px;
   overflow: hidden;
-  background: #e5d8c7;
+  background: var(--ta7leel-parchment);
   box-shadow:
-    inset 0 0 0 1px rgba(89, 69, 45, 0.08),
-    inset 0 -12px 24px rgba(89, 69, 45, 0.08),
-    0 1px 2px rgba(17, 24, 39, 0.06),
-    0 18px 46px rgba(89, 69, 45, 0.16);
+    inset 0 0 0 1px var(--ta7leel-border),
+    inset 0 -12px 24px rgba(18, 61, 47, 0.05),
+    0 1px 2px rgba(18, 61, 47, 0.06),
+    0 18px 46px rgba(18, 61, 47, 0.12);
   animation:
     logo-enter 620ms cubic-bezier(0.2, 0, 0, 1) both,
     logo-breathe 7s cubic-bezier(0.45, 0, 0.55, 1) 900ms infinite;
@@ -1224,11 +1265,11 @@ Link {
   --angle-2: -15deg;
 }
 
-/* Custom Uiverse button for Finance Tracker */
+/* Finance Tracker action button — Option A Editorial Forest + Emerald */
 .uiverse-btn {
   outline: none;
   cursor: pointer;
-  border: none;
+  border: 1px solid rgba(196, 149, 82, 0.28);
   padding: 0.5rem 1.25rem;
   margin: 0;
   font-family: inherit;
@@ -1238,13 +1279,13 @@ Link {
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
-  letter-spacing: 0.025rem;
+  letter-spacing: 0.015rem;
   font-weight: 700;
   border-radius: 500px;
   overflow: hidden;
-  background: #66ff66;
-  color: white;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  background: var(--ta7leel-emerald);
+  color: var(--ta7leel-canvas);
+  box-shadow: 0 4px 10px -2px rgba(18, 61, 47, 0.18), 0 2px 4px -1px rgba(18, 61, 47, 0.1);
 }
 
 .uiverse-btn span,
@@ -1256,7 +1297,7 @@ Link {
 
 .uiverse-btn:hover span,
 .uiverse-btn:hover svg {
-  color: black;
+  color: var(--ta7leel-canvas);
 }
 
 .uiverse-btn::before,
@@ -1271,7 +1312,7 @@ Link {
 
 .uiverse-btn::before {
   content: "";
-  background: #000;
+  background: var(--ta7leel-forest);
   width: 120%;
   left: -10%;
   transform: skew(30deg);
@@ -1282,7 +1323,7 @@ Link {
   transform: translate3d(100%, 0, 0);
 }
 
-/* From Uiverse.io by yaroslavas2001 */
+/* Decorative botanical button — harmonized to Option A Forest & Brass */
 .flower-btn {
   height: 4em;
   width: 12em;
@@ -1290,7 +1331,7 @@ Link {
   align-items: center;
   justify-content: center;
   background: transparent;
-  border: 0px solid black;
+  border: 0px solid transparent;
   cursor: pointer;
 }
 
@@ -1307,12 +1348,12 @@ Link {
 .flower-text {
   font-size: 17px;
   z-index: 1;
-  color: #000;
+  color: var(--ta7leel-forest);
   padding: 4px 12px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(250, 248, 243, 0.85);
   transition: all 0.5s ease;
-  font-family: 'Bricolage Grotesque', sans-serif !important;
+  font-family: inherit;
 }
 
 .flower-obj {
@@ -1360,8 +1401,8 @@ Link {
   height: 1em;
   width: 1em;
   border-radius: 40% 70% / 7% 90%;
-  background: linear-gradient(#07a6d7, #93e0ee);
-  border: 0.5px solid #96d1ec;
+  background: linear-gradient(var(--ta7leel-emerald), #9EC3B2);
+  border: 0.5px solid rgba(18, 61, 47, 0.25);
   z-index: 0;
   transition: width 0.8s ease, height 0.8s ease;
 }
@@ -1379,8 +1420,8 @@ Link {
 }
 
 .flower-btn:hover .flower-petal {
-  background: linear-gradient(#0761d7, #93bdee);
-  border: 0.5px solid #96b4ec;
+  background: linear-gradient(var(--ta7leel-forest), var(--ta7leel-brass));
+  border: 0.5px solid rgba(196, 149, 82, 0.45);
 }
 
 .flower-btn:hover .flower-obj {
@@ -1503,14 +1544,14 @@ Link {
 }
 
 .hairline-border {
-  border: 1px solid rgba(20, 61, 45, 0.08);
+  border: 1px solid var(--ta7leel-border);
 }
 
 .glass-nav {
-  background-color: rgba(251, 251, 250, 0.88);
+  background-color: rgba(250, 248, 243, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(20, 61, 45, 0.07);
+  border-bottom: 1px solid var(--ta7leel-border);
 }
 
 /* Reading Ribbon navigation */

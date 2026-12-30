@@ -1,28 +1,31 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowRight,
-  BookOpen,
   Brain,
+  Calculator,
   CheckCircle2,
   Clock3,
   Compass,
+  Flame,
   Headphones,
   Landmark,
+  Lightbulb,
   LineChart,
   Quote,
   Sparkles,
   Star,
   Target,
   TrendingUp,
-  Calculator,
-  Flame,
+  Zap,
 } from 'lucide-react';
 import { TESTIMONIALS } from '../constants';
 import useSEO from '../hooks/useSEO';
 import StructuredData from '../components/StructuredData';
 import RotatingHeroPhrase from '../components/RotatingHeroPhrase';
 import HeroReaderTrustMark from '../components/HeroReaderTrustMark';
+import Ta7leelLogo from '../components/Ta7leelLogo';
 
 // Lazy load heavy components
 const Testimonials = lazy(() => import('../components/Testimonials'));
@@ -46,7 +49,7 @@ const readingPaths = [
     description: 'Learn the timeless behavioral principles behind money, saving, and patience.',
     icon: Landmark,
     tag: '3 Books · 30 min total',
-    badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    badgeColor: 'bg-[#2F8A67]/10 text-[#123D2F] border-[#2F8A67]/25',
     books: [
       { title: 'The Psychology of Money', image: '/images/the psychology of money.jpg', to: '/summary/the-psychology-of-money' },
       { title: 'Rich Dad Poor Dad', image: '/images/rich dad poor dad.jpg', to: '/summary/rich-dad-poor-dad' },
@@ -58,7 +61,7 @@ const readingPaths = [
     description: 'Master probability, discipline, and emotional control before your next trade.',
     icon: LineChart,
     tag: '3 Books · 30 min total',
-    badgeColor: 'bg-teal-50 text-teal-800 border-teal-200',
+    badgeColor: 'bg-[#F3EFE4] text-[#123D2F] border-[#123D2F]/15',
     books: [
       { title: 'Trading in the Zone', image: '/images/trading-in-the-zone.jpg', to: '/summary/trading-in-the-zone' },
       { title: 'The Mental Game', image: '/images/the mental game of trading.jpg', to: '/summary/the-mental-game-of-trading' },
@@ -70,7 +73,7 @@ const readingPaths = [
     description: 'Big-picture frameworks from history, psychology, and cognitive science.',
     icon: Brain,
     tag: '3 Books · 30 min total',
-    badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
+    badgeColor: 'bg-[#C49552]/12 text-[#715226] border-[#C49552]/30',
     books: [
       { title: 'Thinking, Fast and Slow', image: '/images/fast and slow.jpg', to: '/summary/thinking-fast-and-slow' },
       { title: 'Sapiens', image: '/images/sapiens.jpg', to: '/summary/sapiens' },
@@ -79,11 +82,19 @@ const readingPaths = [
   },
 ];
 
-// Interactive Hero Brief Preview Widget (Bloom x Arcade Inspired)
-const HeroInteractivePreview: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'thesis' | 'model' | 'action'>('thesis');
+const HERO_PREVIEW_TABS = [
+  { id: 'thesis', label: 'Core Thesis', icon: Lightbulb },
+  { id: 'model', label: 'Mental Model', icon: Brain },
+  { id: 'action', label: '1-Min Action', icon: Zap },
+] as const;
 
-  const tabContent = {
+type HeroTabId = (typeof HERO_PREVIEW_TABS)[number]['id'];
+
+// Interactive Hero Brief Preview Widget (Option A Editorial Forest)
+const HeroInteractivePreview: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<HeroTabId>('thesis');
+
+  const tabContent: Record<HeroTabId, { label: string; quote: string; takeaway: string; pill: string }> = {
     thesis: {
       label: 'Core Thesis',
       quote:
@@ -111,24 +122,24 @@ const HeroInteractivePreview: React.FC = () => {
     <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
       {/* Ambient background glow */}
       <div
-        className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-forest-500/15 to-emerald-300/10 blur-2xl"
+        className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#123D2F]/15 via-[#2F8A67]/10 to-[#C49552]/10 blur-2xl"
         aria-hidden="true"
       />
 
-      <div className="relative rounded-3xl bg-white p-6 shadow-card-hover border border-forest-900/[0.08] backdrop-blur-xl md:p-7">
+      <div className="relative rounded-3xl bg-white p-6 shadow-card-hover border border-[#123D2F]/10 backdrop-blur-xl md:p-7">
         {/* Top Header Bar */}
-        <div className="mb-5 flex items-center justify-between border-b border-forest-900/[0.06] pb-4">
+        <div className="mb-5 flex items-center justify-between border-b border-[#123D2F]/[0.08] pb-4">
           <div className="flex items-center gap-2">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-bold uppercase tracking-wider text-forest-800">
+            <span className="flex h-2 w-2 rounded-full bg-[#2F8A67] animate-pulse" />
+            <span className="text-xs font-bold uppercase tracking-wider text-[#123D2F]">
               Interactive Brief Preview
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-xs font-bold text-forest-700">
-            <Clock3 className="h-3.5 w-3.5 text-forest-600" />
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#123D2F]/80">
+            <Clock3 className="h-3.5 w-3.5 text-[#C49552]" strokeWidth={1.75} />
             <span>10 min read</span>
-            <span className="text-forest-300">·</span>
-            <Headphones className="h-3.5 w-3.5 text-forest-600" />
+            <span className="text-[#123D2F]/25">·</span>
+            <Headphones className="h-3.5 w-3.5 text-[#2F8A67]" strokeWidth={1.75} />
             <span>Audio</span>
           </div>
         </div>
@@ -144,8 +155,8 @@ const HeroInteractivePreview: React.FC = () => {
             />
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-1.5 text-xs text-amber-600 font-semibold">
-              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
+            <div className="flex items-center gap-1.5 text-xs text-[#9A6F32] font-semibold">
+              <Star className="h-3.5 w-3.5 fill-[#C49552] text-[#C49552]" strokeWidth={1.75} />
               <span>4.9 (1,240+ readers)</span>
             </div>
             <h3 className="truncate font-display text-lg font-extrabold text-forest-950">
@@ -155,33 +166,45 @@ const HeroInteractivePreview: React.FC = () => {
           </div>
         </div>
 
-        {/* Arcade-Style Segmented Tab Switcher */}
-        <div className="mb-5 flex rounded-xl bg-forest-50 p-1 border border-forest-900/[0.06]">
-          {(['thesis', 'model', 'action'] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setActiveTab(tab)}
-              className={`flex-1 rounded-lg py-2 text-xs font-bold transition-all duration-200 ${
-                activeTab === tab
-                  ? 'bg-white text-forest-950 shadow-sm'
-                  : 'text-forest-800/70 hover:text-forest-950'
-              }`}
-            >
-              {tab === 'thesis' && '💡 Core Thesis'}
-              {tab === 'model' && '🧠 Mental Model'}
-              {tab === 'action' && '⚡ 1-Min Action'}
-            </button>
-          ))}
+        {/* Editorial Segmented Tab Switcher */}
+        <div className="mb-5 flex gap-1 rounded-xl bg-[#F3EFE4] p-1 border border-[#123D2F]/[0.08]">
+          {HERO_PREVIEW_TABS.map((tab) => {
+            const TabIcon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-bold transition-all duration-200 ${
+                  isActive
+                    ? 'bg-white text-[#123D2F] shadow-sm ring-1 ring-[#123D2F]/[0.06]'
+                    : 'text-[#123D2F]/70 hover:text-[#123D2F]'
+                }`}
+              >
+                <span
+                  className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md transition-colors duration-200 ${
+                    isActive
+                      ? 'bg-[#C49552]/18 text-[#9A6F32]'
+                      : 'bg-[#123D2F]/[0.07] text-[#123D2F]/70'
+                  }`}
+                  aria-hidden="true"
+                >
+                  <TabIcon className="h-3 w-3" strokeWidth={1.75} />
+                </span>
+                <span className="truncate">{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Dynamic Card Body */}
-        <div className="min-h-[140px] rounded-2xl bg-forest-50/50 p-4 border border-forest-900/[0.05] transition-all duration-300">
+        <div className="min-h-[140px] rounded-2xl bg-[#FAF8F3] p-4 border border-[#123D2F]/[0.07] transition-all duration-300">
           <div className="mb-2.5 flex items-center justify-between">
-            <span className="inline-flex items-center rounded-md bg-forest-100 px-2.5 py-0.5 text-[11px] font-bold text-forest-800">
+            <span className="inline-flex items-center rounded-md bg-[#123D2F]/[0.08] px-2.5 py-0.5 text-[11px] font-bold text-[#123D2F]">
               {tabContent[activeTab].pill}
             </span>
-            <span className="text-[11px] font-medium text-forest-800/60">
+            <span className="text-[11px] font-medium text-[#123D2F]/60">
               Key Insight
             </span>
           </div>
@@ -197,19 +220,19 @@ const HeroInteractivePreview: React.FC = () => {
         {/* Card Footer CTA */}
         <div className="mt-5 flex items-center justify-between pt-1">
           <div className="flex -space-x-1.5 overflow-hidden">
-            <span className="inline-block h-6 w-6 rounded-full ring-2 ring-white bg-forest-200 text-[10px] font-bold text-forest-800 flex items-center justify-center">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full ring-2 ring-white bg-[#F3EFE4] text-[10px] font-bold text-[#123D2F]">
               AR
             </span>
-            <span className="inline-block h-6 w-6 rounded-full ring-2 ring-white bg-emerald-200 text-[10px] font-bold text-emerald-800 flex items-center justify-center">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full ring-2 ring-white bg-[#123D2F] text-[10px] font-bold text-[#FAF8F3]">
               EN
             </span>
           </div>
           <Link
             to="/summary/atomic-habits"
-            className="group inline-flex items-center gap-1.5 text-xs font-bold text-forest-800 hover:text-forest-600 transition-colors"
+            className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#123D2F] hover:text-[#2F8A67] transition-colors"
           >
             <span>Read full 10-min brief</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} />
           </Link>
         </div>
       </div>
@@ -232,9 +255,9 @@ const HomePage: React.FC = () => {
       <StructuredData type="organization" />
       <StructuredData type="website" />
 
-      <div className="bg-[#FBFBFA] text-forest-950 selection:bg-forest-100 selection:text-forest-900">
+      <div className="bg-[#FAF8F3] text-forest-950 selection:bg-forest-100 selection:text-forest-900">
         {/* HERO SECTION */}
-        <section className="relative isolate overflow-hidden px-4 pb-16 pt-10 sm:px-6 md:pb-24 md:pt-16 lg:px-8 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(20,61,45,0.08),rgba(251,251,250,0))]">
+        <section className="relative isolate overflow-hidden px-4 pb-16 pt-10 sm:px-6 md:pb-24 md:pt-16 lg:px-8 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(18,61,47,0.08),rgba(250,248,243,0))]">
           <div className="container relative z-10 mx-auto max-w-7xl">
             <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
 
@@ -264,46 +287,66 @@ const HomePage: React.FC = () => {
                 <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
                   <Link
                     to="/summaries"
-                    className="pressable inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-forest-800 px-8 py-3 text-base font-bold !text-white shadow-card-rest transition-all duration-200 hover:bg-forest-700 hover:shadow-card-hover hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-forest-700/30"
+                    className="pressable inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-[#123D2F] px-8 py-3 text-base font-bold !text-[#FAF8F3] shadow-card-rest transition-all duration-200 hover:bg-[#0D3025] hover:shadow-card-hover hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#C49552]/35"
                   >
-                    <span className="!text-white font-bold">Explore Library</span>
-                    <ArrowRight className="h-4 w-4 !text-white" />
+                    <span className="!text-[#FAF8F3] font-bold">Explore Library</span>
+                    <ArrowRight className="h-4 w-4 !text-[#FAF8F3]" strokeWidth={1.75} />
                   </Link>
 
                   <Link
                     to="/calculators/position-size"
-                    className="pressable inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-base font-bold !text-forest-950 border border-forest-900/15 shadow-sm transition-all duration-200 hover:bg-forest-50 hover:border-forest-900/30"
+                    className="pressable inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-base font-bold !text-forest-950 border border-[#123D2F]/15 shadow-sm transition-all duration-200 hover:bg-[#F3EFE4] hover:border-[#123D2F]/30"
                   >
                     <span className="!text-forest-950 font-bold">Risk Calculator</span>
-                    <Calculator className="h-4 w-4 text-forest-700" />
+                    <Calculator className="h-4 w-4 text-[#123D2F]" strokeWidth={1.75} />
                   </Link>
                 </div>
 
-                {/* Arabic Reading Companion */}
+                {/* Editorial Arabic Reading Companion Card (replaces heavy 616KB 3D PNG) */}
                 <div
-                  className="mt-7 flex max-w-lg items-center gap-4 text-right sm:gap-5"
+                  className="mt-7 max-w-lg rounded-2xl border border-[#123D2F]/10 bg-white/90 p-4 text-right shadow-[0_1px_2px_rgba(18,61,47,0.04),0_10px_28px_-6px_rgba(18,61,47,0.08)]"
                   lang="ar"
                   dir="rtl"
                 >
-                  <img
-                    src="/images/ta7leel-super-reader-v1.png"
-                    alt=""
-                    aria-hidden="true"
-                    className="h-[84px] w-[84px] shrink-0 object-contain sm:h-[92px] sm:w-[92px]"
-                  />
-                  <div>
-                    <p className="text-base font-extrabold leading-7 text-forest-950 sm:text-lg">
-                      رفيقك الذكي لفهم الكتب
-                    </p>
-                    <p className="mt-1 max-w-sm text-sm leading-6 text-forest-900/65 sm:text-[15px]">
-                      أهم الأفكار، نماذج ذهنية واضحة، وخطوات عملية قابلة للتطبيق.
-                    </p>
+                  <div className="flex items-start gap-4">
+                    <div
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#123D2F] p-2.5 shadow-[inset_0_0_0_1px_rgba(196,149,82,0.32),0_6px_16px_rgba(18,61,47,0.16)]"
+                      aria-hidden="true"
+                    >
+                      <Ta7leelLogo variant="dark" iconOnly size="sm" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-base font-extrabold leading-7 text-forest-950 sm:text-[17px]">
+                          رفيقك الذكي لفهم الكتب
+                        </p>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F3EFE4] px-2.5 py-0.5 text-[11px] font-bold text-[#123D2F] border border-[#C49552]/30">
+                          <Clock3 className="h-3 w-3 text-[#C49552]" strokeWidth={1.75} aria-hidden="true" />
+                          <span>١٠ دقائق</span>
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm leading-6 text-forest-900/70 sm:text-[15px]">
+                        أهم الأفكار، نماذج ذهنية واضحة، وخطوات عملية قابلة للتطبيق.
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#123D2F]/[0.07] pt-2.5">
+                        <span className="text-[11px] font-semibold text-[#2F8A67]">
+                          ملخصات عربية وإنجليزية + حاسبات تداول
+                        </span>
+                        <Link
+                          to="/ar/book-summaries"
+                          className="group inline-flex items-center gap-1 text-xs font-bold text-[#123D2F] transition-colors hover:text-[#2F8A67]"
+                        >
+                          <span>تصفّح الملخصات العربية</span>
+                          <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" strokeWidth={1.75} aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
               </div>
 
-              {/* Right Column: Arcade-Style Interactive Brief Preview */}
+              {/* Right Column: Editorial Interactive Brief Preview */}
               <div className="lg:pl-6">
                 <HeroInteractivePreview />
               </div>
@@ -317,7 +360,7 @@ const HomePage: React.FC = () => {
           <Suspense
             fallback={
               <div className="flex h-64 items-center justify-center">
-                <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-forest-800" />
+                <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#123D2F]" />
               </div>
             }
           >
@@ -326,12 +369,12 @@ const HomePage: React.FC = () => {
         </section>
 
         {/* CURATED READING PATHS SECTION */}
-        <section id="reading-paths" className="border-t border-forest-900/[0.06] bg-white py-16 md:py-24">
+        <section id="reading-paths" className="border-t border-[#123D2F]/[0.08] bg-white py-16 md:py-24">
           <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-forest-50 border border-forest-800/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-forest-800">
-                  <Compass className="h-3.5 w-3.5 text-forest-600" />
+                <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#F3EFE4] border border-[#123D2F]/12 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#123D2F]">
+                  <Compass className="h-3.5 w-3.5 text-[#C49552]" strokeWidth={1.75} />
                   Intentional Learning
                 </p>
                 <h2 className="font-display text-3xl font-extrabold tracking-tight text-forest-950 md:text-5xl">
@@ -344,10 +387,10 @@ const HomePage: React.FC = () => {
               </div>
               <Link
                 to="/summaries"
-                className="pressable inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-forest-50 border border-forest-800/20 px-6 py-2.5 text-sm font-bold text-forest-800 transition-all duration-200 hover:bg-forest-800 hover:text-white"
+                className="pressable inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#FAF8F3] border border-[#123D2F]/20 px-6 py-2.5 text-sm font-bold text-[#123D2F] transition-all duration-200 hover:bg-[#123D2F] hover:text-[#FAF8F3]"
               >
                 <span>View all library</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Link>
             </div>
 
@@ -357,18 +400,18 @@ const HomePage: React.FC = () => {
                 return (
                   <article
                     key={path.title}
-                    className="group flex flex-col justify-between rounded-3xl bg-[#FBFBFA] p-6 border border-forest-900/[0.08] shadow-card-rest transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover hover:border-forest-600/30"
+                    className="group flex flex-col justify-between rounded-3xl bg-[#FAF8F3] p-6 border border-[#123D2F]/[0.09] shadow-card-rest transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover hover:border-[#C49552]/40"
                   >
                     <div>
                       {/* Path Tag */}
                       <div className="mb-4 flex items-center justify-between">
                         <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-bold border ${path.badgeColor}`}>
-                          <Icon className="h-3.5 w-3.5" />
+                          <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
                           {path.tag}
                         </span>
                       </div>
 
-                      <h3 className="font-display text-lg font-bold text-forest-950 group-hover:text-forest-800 transition-colors">
+                      <h3 className="font-display text-lg font-bold text-forest-950 group-hover:text-[#123D2F] transition-colors">
                         {path.title}
                       </h3>
                       <p className="mt-2 text-xs leading-relaxed text-forest-900/70">
@@ -397,10 +440,10 @@ const HomePage: React.FC = () => {
 
                     <Link
                       to={path.books[0].to}
-                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-forest-900 border border-forest-900/10 shadow-sm transition-all duration-200 group-hover:bg-forest-800 group-hover:text-white group-hover:border-forest-800"
+                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-[#123D2F] border border-[#123D2F]/12 shadow-sm transition-all duration-200 group-hover:bg-[#123D2F] group-hover:text-[#FAF8F3] group-hover:border-[#123D2F]"
                     >
                       <span>Start this path</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.75} />
                     </Link>
                   </article>
                 );
@@ -410,12 +453,12 @@ const HomePage: React.FC = () => {
         </section>
 
         {/* BRIEF ANATOMY SHOWCASE (The Psychology of Money Feature) */}
-        <section className="border-t border-forest-900/[0.06] bg-[#FBFBFA] py-16 md:py-24">
+        <section className="border-t border-[#123D2F]/[0.08] bg-[#FAF8F3] py-16 md:py-24">
           <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
 
               {/* Visual Card */}
-              <div className="relative rounded-3xl bg-white p-7 shadow-card-hover border border-forest-900/[0.08] md:p-8">
+              <div className="relative rounded-3xl bg-white p-7 shadow-card-hover border border-[#123D2F]/10 md:p-8">
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
                   <div className="relative h-60 w-40 shrink-0 self-center overflow-hidden rounded-xl book-3d-shadow sm:self-start">
                     <img
@@ -427,9 +470,9 @@ const HomePage: React.FC = () => {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800 border border-emerald-200">
-                      <Clock3 className="h-3.5 w-3.5" />
-                      10 Min Read · Wealth & Behavior
+                    <div className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-[#2F8A67]/10 px-3 py-1 text-xs font-bold text-[#123D2F] border border-[#2F8A67]/25">
+                      <Clock3 className="h-3.5 w-3.5 text-[#2F8A67]" strokeWidth={1.75} />
+                      10 Min Read · Wealth &amp; Behavior
                     </div>
                     <h3 className="font-display text-2xl font-extrabold text-forest-950">
                       The Psychology of Money
@@ -438,9 +481,9 @@ const HomePage: React.FC = () => {
                       by Morgan Housel · 19 Timeless Lessons
                     </p>
 
-                    <div className="mt-5 rounded-2xl bg-forest-50/60 p-4 border border-forest-900/[0.06]">
-                      <div className="mb-2 flex items-center gap-2 text-xs font-bold text-forest-800">
-                        <Quote className="h-3.5 w-3.5 text-emerald-700" />
+                    <div className="mt-5 rounded-2xl bg-[#FAF8F3] p-4 border border-[#123D2F]/[0.08]">
+                      <div className="mb-2 flex items-center gap-2 text-xs font-bold text-[#123D2F]">
+                        <Quote className="h-3.5 w-3.5 text-[#C49552]" strokeWidth={1.75} />
                         The Core Premise
                       </div>
                       <blockquote className="font-serif italic text-sm leading-relaxed text-forest-950">
@@ -454,24 +497,24 @@ const HomePage: React.FC = () => {
 
                 {/* 3 Pillars of Every Brief */}
                 <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-xl bg-forest-50/50 p-3.5 border border-forest-900/[0.05]">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-forest-700">
+                  <div className="rounded-xl bg-[#FAF8F3] p-3.5 border border-[#123D2F]/[0.07]">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#9A6F32]">
                       The Thesis
                     </span>
                     <p className="mt-1 text-xs font-semibold leading-snug text-forest-950">
                       Wealth is what you do not see: unspent options.
                     </p>
                   </div>
-                  <div className="rounded-xl bg-forest-50/50 p-3.5 border border-forest-900/[0.05]">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-forest-700">
+                  <div className="rounded-xl bg-[#FAF8F3] p-3.5 border border-[#123D2F]/[0.07]">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#9A6F32]">
                       The Model
                     </span>
                     <p className="mt-1 text-xs font-semibold leading-snug text-forest-950">
                       Reasonable beats purely rational every time.
                     </p>
                   </div>
-                  <div className="rounded-xl bg-forest-50/50 p-3.5 border border-forest-900/[0.05]">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-forest-700">
+                  <div className="rounded-xl bg-[#FAF8F3] p-3.5 border border-[#123D2F]/[0.07]">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#9A6F32]">
                       The Action
                     </span>
                     <p className="mt-1 text-xs font-semibold leading-snug text-forest-950">
@@ -483,8 +526,8 @@ const HomePage: React.FC = () => {
 
               {/* Pitch Right Column */}
               <div className="lg:pl-6">
-                <p className="inline-flex items-center gap-2 rounded-full bg-forest-50 border border-forest-800/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-forest-800">
-                  <TrendingUp className="h-3.5 w-3.5 text-forest-600" />
+                <p className="inline-flex items-center gap-2 rounded-full bg-[#F3EFE4] border border-[#123D2F]/12 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#123D2F]">
+                  <TrendingUp className="h-3.5 w-3.5 text-[#C49552]" strokeWidth={1.75} />
                   Inside Every Brief
                 </p>
                 <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-forest-950 md:text-5xl">
@@ -505,9 +548,9 @@ const HomePage: React.FC = () => {
                   ].map((benefit) => (
                     <div
                       key={benefit}
-                      className="flex items-start gap-3 rounded-2xl bg-white p-4 border border-forest-900/[0.06] shadow-sm"
+                      className="flex items-start gap-3 rounded-2xl bg-white p-4 border border-[#123D2F]/[0.08] shadow-sm"
                     >
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#2F8A67]" strokeWidth={1.75} />
                       <span className="text-sm font-semibold text-forest-950 leading-snug">
                         {benefit}
                       </span>
@@ -518,17 +561,17 @@ const HomePage: React.FC = () => {
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                   <Link
                     to="/summary/the-psychology-of-money"
-                    className="pressable inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-forest-800 px-7 py-3 text-sm font-bold !text-white shadow-card-rest transition-all duration-200 hover:bg-forest-700 hover:shadow-card-hover"
+                    className="pressable inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#123D2F] px-7 py-3 text-sm font-bold !text-[#FAF8F3] shadow-card-rest transition-all duration-200 hover:bg-[#0D3025] hover:shadow-card-hover"
                   >
-                    <span className="!text-white font-bold">Read Psychology of Money</span>
-                    <ArrowRight className="h-4 w-4 !text-white" />
+                    <span className="!text-[#FAF8F3] font-bold">Read Psychology of Money</span>
+                    <ArrowRight className="h-4 w-4 !text-[#FAF8F3]" strokeWidth={1.75} />
                   </Link>
                   <Link
                     to="/reading-challenge"
-                    className="pressable inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold !text-forest-950 border border-forest-900/15 transition-all duration-200 hover:bg-forest-50"
+                    className="pressable inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold !text-forest-950 border border-[#123D2F]/15 transition-all duration-200 hover:bg-[#F3EFE4]"
                   >
                     <span className="!text-forest-950 font-bold">Join 30-Day Challenge</span>
-                    <Flame className="h-4 w-4 text-amber-500" />
+                    <Flame className="h-4 w-4 text-[#C49552]" strokeWidth={1.75} />
                   </Link>
                 </div>
               </div>
@@ -538,13 +581,13 @@ const HomePage: React.FC = () => {
         </section>
 
         {/* LEARNING OS HIGHLIGHT (Calculators & Challenges) */}
-        <section className="border-t border-forest-900/[0.06] bg-white py-16 md:py-20">
+        <section className="border-t border-[#123D2F]/[0.08] bg-white py-16 md:py-20">
           <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl bg-forest-50/70 p-8 border border-forest-900/[0.08] lg:p-12">
+            <div className="rounded-3xl bg-[#F3EFE4]/75 p-8 border border-[#123D2F]/[0.09] lg:p-12">
               <div className="grid items-center gap-8 lg:grid-cols-2">
                 <div>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white border border-forest-900/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-forest-800 shadow-sm">
-                    <Calculator className="h-3.5 w-3.5 text-forest-600" />
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#123D2F]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#123D2F] shadow-sm">
+                    <Calculator className="h-3.5 w-3.5 text-[#C49552]" strokeWidth={1.75} />
                     Interactive Learning System
                   </span>
                   <h3 className="mt-4 font-display text-2xl font-extrabold text-forest-950 sm:text-4xl">
@@ -558,16 +601,16 @@ const HomePage: React.FC = () => {
                   <div className="mt-6 flex flex-wrap gap-3">
                     <Link
                       to="/calculators"
-                      className="pressable inline-flex items-center gap-2 rounded-full bg-forest-800 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-forest-700"
+                      className="pressable inline-flex items-center gap-2 rounded-full bg-[#123D2F] px-6 py-2.5 text-sm font-bold text-[#FAF8F3] shadow-sm transition-all duration-200 hover:bg-[#0D3025]"
                     >
-                      <Calculator className="h-4 w-4" />
+                      <Calculator className="h-4 w-4" strokeWidth={1.75} />
                       Try Calculators
                     </Link>
                     <Link
                       to="/reading-challenge"
-                      className="pressable inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-forest-900 border border-forest-900/15 shadow-sm transition-all duration-200 hover:bg-forest-50"
+                      className="pressable inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-forest-950 border border-[#123D2F]/15 shadow-sm transition-all duration-200 hover:bg-[#FAF8F3]"
                     >
-                      <Flame className="h-4 w-4 text-amber-500" />
+                      <Flame className="h-4 w-4 text-[#C49552]" strokeWidth={1.75} />
                       Reading Challenge
                     </Link>
                   </div>
@@ -575,22 +618,22 @@ const HomePage: React.FC = () => {
 
                 {/* Quick Interactive Tool Snippet */}
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl bg-white p-5 border border-forest-900/[0.06] shadow-sm">
-                    <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-forest-50 text-forest-700">
-                      <Calculator className="h-4 w-4" />
+                  <div className="rounded-2xl bg-white p-5 border border-[#123D2F]/[0.08] shadow-sm">
+                    <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3EFE4] text-[#123D2F]">
+                      <Calculator className="h-4 w-4" strokeWidth={1.75} />
                     </div>
                     <h4 className="font-display font-bold text-forest-950 text-sm">Compound Growth</h4>
-                    <p className="mt-1 text-xs text-forest-900/60 leading-relaxed">
+                    <p className="mt-1 text-xs text-forest-900/65 leading-relaxed">
                       Visualize how small regular investments compound over 10, 20, and 30 years.
                     </p>
                   </div>
 
-                  <div className="rounded-2xl bg-white p-5 border border-forest-900/[0.06] shadow-sm">
-                    <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-forest-50 text-forest-700">
-                      <Flame className="h-4 w-4 text-amber-500" />
+                  <div className="rounded-2xl bg-white p-5 border border-[#123D2F]/[0.08] shadow-sm">
+                    <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#F3EFE4] text-[#C49552]">
+                      <Flame className="h-4 w-4" strokeWidth={1.75} />
                     </div>
                     <h4 className="font-display font-bold text-forest-950 text-sm">30-Day Streak</h4>
-                    <p className="mt-1 text-xs text-forest-900/60 leading-relaxed">
+                    <p className="mt-1 text-xs text-forest-900/65 leading-relaxed">
                       Read one brief per day to build an automatic, unstoppable learning habit.
                     </p>
                   </div>
@@ -601,11 +644,11 @@ const HomePage: React.FC = () => {
         </section>
 
         {/* TESTIMONIALS SECTION */}
-        <div className="border-t border-forest-900/[0.06] bg-white">
+        <div className="border-t border-[#123D2F]/[0.08] bg-white">
           <Suspense
             fallback={
               <div className="flex h-64 items-center justify-center">
-                <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-forest-800" />
+                <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#123D2F]" />
               </div>
             }
           >
@@ -614,23 +657,23 @@ const HomePage: React.FC = () => {
         </div>
 
         {/* HIGH-CONVERSION BOTTOM BANNER */}
-        <section className="relative isolate overflow-hidden bg-forest-900 px-4 py-16 sm:px-6 md:py-24 lg:px-8 text-white">
+        <section className="relative isolate overflow-hidden bg-[#123D2F] px-4 py-16 sm:px-6 md:py-24 lg:px-8 text-[#FAF8F3]">
           <div
-            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-forest-700/20 blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#C49552]/15 blur-3xl"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -left-24 -bottom-24 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl"
+            className="pointer-events-none absolute -left-24 -bottom-24 h-96 w-96 rounded-full bg-[#2F8A67]/15 blur-3xl"
             aria-hidden="true"
           />
 
           <div className="container relative z-10 mx-auto max-w-4xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-forest-800/80 border border-forest-700/50 px-4 py-1 text-xs font-bold uppercase tracking-widest text-emerald-300">
-              <Sparkles className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#0A261D]/80 border border-[#C49552]/30 px-4 py-1 text-xs font-bold uppercase tracking-widest text-[#E3BE7D]">
+              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
               Start Reading Smarter Today
             </span>
 
-            <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-balance leading-tight !text-white">
+            <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-balance leading-tight !text-[#FAF8F3]">
               Stop letting great ideas get lost in unread books.
             </h2>
 
@@ -642,16 +685,16 @@ const HomePage: React.FC = () => {
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 to="/summaries"
-                className="pressable inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-white px-8 py-3.5 text-base font-bold !text-forest-950 shadow-lg transition-all duration-200 hover:bg-forest-50 hover:scale-105"
+                className="pressable inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-[#FAF8F3] px-8 py-3.5 text-base font-bold !text-[#123D2F] shadow-lg transition-all duration-200 hover:bg-white hover:scale-105"
               >
-                <span className="!text-forest-950 font-bold">Browse All 100+ Summaries</span>
-                <ArrowRight className="h-4 w-4 !text-forest-950" />
+                <span className="!text-[#123D2F] font-bold">Browse All 100+ Summaries</span>
+                <ArrowRight className="h-4 w-4 !text-[#123D2F]" strokeWidth={1.75} />
               </Link>
               <Link
                 to="/reading-challenge"
-                className="pressable inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-forest-800 px-7 py-3.5 text-base font-bold !text-white border border-forest-600 shadow-sm transition-all duration-200 hover:bg-forest-700"
+                className="pressable inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#0A261D] px-7 py-3.5 text-base font-bold !text-[#FAF8F3] border border-[#C49552]/35 shadow-sm transition-all duration-200 hover:bg-[#0D3025]"
               >
-                <span className="!text-white font-bold">Take the Reading Challenge</span>
+                <span className="!text-[#FAF8F3] font-bold">Take the Reading Challenge</span>
               </Link>
             </div>
           </div>

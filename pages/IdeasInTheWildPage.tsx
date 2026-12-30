@@ -35,7 +35,7 @@ const IdeasInTheWildPage: React.FC = () => {
     <div className="wild-ideas">
       <section className="wild-hero" aria-labelledby="wild-hero-title">
         <div className="wild-hero__copy">
-          <p className="wild-kicker"><Compass aria-hidden="true" /> Ta7leel field notes</p>
+          <p className="wild-kicker"><Compass strokeWidth={1.75} aria-hidden="true" /> Ta7leel field notes</p>
           <h1 id="wild-hero-title">
             Books are not the world. <span>They are lenses for seeing it.</span>
           </h1>
@@ -44,19 +44,19 @@ const IdeasInTheWildPage: React.FC = () => {
           </p>
           <div className="wild-hero__actions">
             <a className="wild-button wild-button--primary" href="#featured-connection">
-              Trace today’s connection <ArrowDownRight aria-hidden="true" />
+              Trace today’s connection <ArrowDownRight strokeWidth={1.75} aria-hidden="true" />
             </a>
             <a className="wild-button wild-button--quiet" href="#connection-library">
               Browse field notes
             </a>
           </div>
-          <p className="wild-hero__rule"><CircleDot aria-hidden="true" /> One situation. Several lenses. No single easy answer.</p>
+          <p className="wild-hero__rule"><CircleDot strokeWidth={1.75} aria-hidden="true" /> One situation. Several lenses. No single easy answer.</p>
         </div>
 
         <aside className="wild-map" aria-label="Book lens map">
           <div className="wild-map__topline">
             <span>Observed in the wild</span>
-            <Sparkles aria-hidden="true" />
+            <Sparkles strokeWidth={1.75} aria-hidden="true" />
           </div>
           <div className="wild-map__signal">
             <small>World signal</small>
@@ -70,7 +70,7 @@ const IdeasInTheWildPage: React.FC = () => {
                 <div>
                   <span>{lens.principle}</span>
                   <Link to={`/summary/${lens.slug}`} aria-label={`Open the ${lens.title} brief`}>
-                    {lens.title} <ArrowRight aria-hidden="true" />
+                    {lens.title} <ArrowRight strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 </div>
               </article>
@@ -81,7 +81,7 @@ const IdeasInTheWildPage: React.FC = () => {
 
       <section id="featured-connection" className="wild-feature" aria-labelledby="wild-feature-title">
         <header className="wild-section-heading">
-          <p className="wild-kicker"><BookOpen aria-hidden="true" /> Featured field note</p>
+          <p className="wild-kicker"><BookOpen strokeWidth={1.75} aria-hidden="true" /> Featured field note</p>
           <h2 id="wild-feature-title">One question. Three lenses.</h2>
           <p>Each book catches part of the pattern. The useful insight appears where their explanations meet.</p>
         </header>
@@ -94,7 +94,7 @@ const IdeasInTheWildPage: React.FC = () => {
               Attention platforms reduce the distance between discomfort and relief to one tap. The behavior looks personal; much of the machinery is environmental.
             </p>
             <div className="wild-feature__annotation">
-              <MoveRight aria-hidden="true" />
+              <MoveRight strokeWidth={1.75} aria-hidden="true" />
               <span>Read across the books, not down a single answer.</span>
             </div>
           </aside>
@@ -109,7 +109,7 @@ const IdeasInTheWildPage: React.FC = () => {
                   <span>{lens.interpretation}</span>
                 </div>
                 <Link to={`/summary/${lens.slug}`} aria-label={`Read the connected brief: ${lens.title}`}>
-                  Read brief <ArrowRight aria-hidden="true" />
+                  Read brief <ArrowRight strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </article>
             ))}
@@ -124,7 +124,7 @@ const IdeasInTheWildPage: React.FC = () => {
             </p>
           </article>
           <article className="wild-experiment">
-            <Target aria-hidden="true" />
+            <Target strokeWidth={1.75} aria-hidden="true" />
             <div>
               <span>Try this in real life</span>
               <p>For one day, record the feeling immediately before you open a distracting app. Change the trigger before judging the habit.</p>
@@ -136,7 +136,7 @@ const IdeasInTheWildPage: React.FC = () => {
       <section id="connection-library" className="wild-library" aria-labelledby="wild-library-title">
         <header className="wild-library__heading">
           <div>
-            <p className="wild-kicker"><CircleDot aria-hidden="true" /> Patterns beyond the page</p>
+            <p className="wild-kicker"><CircleDot strokeWidth={1.75} aria-hidden="true" /> Patterns beyond the page</p>
             <h2 id="wild-library-title">Connections worth keeping.</h2>
           </div>
           <p>Short analyses for moments when a headline, choice, or behavior needs more than one explanation.</p>
@@ -169,7 +169,7 @@ const IdeasInTheWildPage: React.FC = () => {
                 <p>{story.connection}</p>
               </div>
               <div className="wild-card__action">
-                <Target aria-hidden="true" />
+                <Target strokeWidth={1.75} aria-hidden="true" />
                 <p>{story.action}</p>
               </div>
               <div className="wild-card__books">
@@ -179,7 +179,7 @@ const IdeasInTheWildPage: React.FC = () => {
                     to={`/summary/${book.slug}`}
                     aria-label={`Read the connected brief: ${book.title}`}
                   >
-                    {book.title} <ArrowRight aria-hidden="true" />
+                    {book.title} <ArrowRight strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 ))}
               </div>
@@ -194,7 +194,7 @@ const IdeasInTheWildPage: React.FC = () => {
           <h2 id="wild-closing-title">The world supplies the question. The library supplies perspective.</h2>
         </div>
         <Link className="wild-button wild-button--closing" to="/summaries">
-          Explore all summaries <ArrowRight aria-hidden="true" />
+          Explore all summaries <ArrowRight strokeWidth={1.75} aria-hidden="true" />
         </Link>
       </section>
     </div>

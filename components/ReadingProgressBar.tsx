@@ -8,8 +8,8 @@ const ReadingProgressBar: React.FC = () => {
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight - windowHeight;
       const scrollTop = window.scrollY;
-      const progress = documentHeight > 0 ? (scrollTop / documentHeight) * 100 : 0;
-      setProgress(Math.min(100, Math.max(0, progress)));
+      const nextProgress = documentHeight > 0 ? (scrollTop / documentHeight) * 100 : 0;
+      setProgress(Math.min(100, Math.max(0, nextProgress)));
     };
 
     window.addEventListener('scroll', calculateProgress);
@@ -20,16 +20,17 @@ const ReadingProgressBar: React.FC = () => {
   }, []);
 
   return (
-    <div 
-      className="fixed top-0 left-0 w-full h-1 z-50"
-      style={{ backgroundColor: 'rgba(36, 76, 71, 0.12)' }}
+    <div
+      className="fixed top-0 left-0 w-full h-1 z-50 bg-[#123D2F]/10"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(progress)}
     >
       <div
-        className="h-full transition-all duration-150 ease-out"
-        style={{
-          width: `${progress}%`,
-          backgroundColor: '#FF7F50',
-        }}
+        className="h-full bg-gradient-to-r from-[#C49552] via-[#2F8A67] to-[#123D2F] transition-[width] duration-150 ease-out"
+        style={{ width: `${progress}%` }}
       />
     </div>
   );

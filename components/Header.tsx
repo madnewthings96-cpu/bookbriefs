@@ -38,6 +38,7 @@ import {
   NavigationGroupKey,
 } from './headerNavigation';
 import SearchResults from './SearchResults';
+import Ta7leelLogo from './Ta7leelLogo';
 import UserMenu from './UserMenu';
 import { runGuardedNavigation, useDirtyNavigation } from '../contexts/DirtyNavigationContext';
 
@@ -486,8 +487,8 @@ const Header: React.FC = () => {
           data-compact={isScrolled ? 'true' : 'false'}
           className={`reading-ribbon-grain font-nav pointer-events-auto relative mx-auto text-[#123D2F] transition-[max-width,min-height,border-radius,background-color,box-shadow] duration-300 ease-out ${
             isScrolled
-              ? 'min-h-[60px] max-w-[1180px] rounded-[24px] bg-[#FBF8F1]/[0.94] shadow-[0_0_0_1px_rgba(18,61,47,0.10),0_2px_4px_rgba(9,37,28,0.04),0_18px_48px_rgba(9,37,28,0.14)] backdrop-blur-2xl'
-              : 'min-h-[76px] max-w-[1440px] rounded-none bg-[#FBF8F1] shadow-[0_1px_0_rgba(18,61,47,0.09),0_10px_28px_rgba(9,37,28,0.03)] sm:min-h-[84px]'
+              ? 'min-h-[60px] max-w-[1180px] rounded-[24px] bg-[#FAF8F3]/[0.94] shadow-[0_0_0_1px_rgba(18,61,47,0.10),0_2px_4px_rgba(9,37,28,0.04),0_18px_48px_rgba(9,37,28,0.14)] backdrop-blur-2xl'
+              : 'min-h-[76px] max-w-[1440px] rounded-none bg-[#FAF8F3] shadow-[0_1px_0_rgba(18,61,47,0.09),0_10px_28px_rgba(9,37,28,0.03)] sm:min-h-[84px]'
           }`}
           onMouseEnter={clearMenuCloseTimer}
           onMouseLeave={scheduleMenuClose}
@@ -499,16 +500,14 @@ const Header: React.FC = () => {
           >
             <Link
               to="/"
-              className="group flex min-h-11 shrink-0 items-center rounded-[16px] outline-none transition-transform duration-150 ease-out active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF8F1]"
+              className="group flex min-h-11 shrink-0 items-center rounded-[16px] outline-none transition-transform duration-150 ease-out active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F3]"
               onClick={closeMenus}
               aria-label="Ta7leel home"
             >
-              <img
-                src="/images/ta7leel-navbar-logo-mind-leaf.png"
-                alt=""
-                className={`w-auto object-contain transition-[height,filter,transform] duration-300 ease-out group-hover:scale-[1.025] group-hover:drop-shadow-[0_5px_8px_rgba(9,37,28,0.12)] ${
-                  isScrolled ? 'h-9 sm:h-10' : 'h-10 sm:h-11'
-                }`}
+              <Ta7leelLogo
+                variant="light"
+                size={isScrolled ? 'sm' : 'md'}
+                className="transition-[transform,filter] duration-300 ease-out group-hover:scale-[1.02] group-hover:drop-shadow-[0_4px_8px_rgba(18,61,47,0.10)]"
               />
             </Link>
 
@@ -628,7 +627,7 @@ const Header: React.FC = () => {
                     type="button"
                     onClick={openSearch}
                     data-analytics-name="open_search"
-                    className="group flex h-11 items-center gap-2 rounded-[16px] px-3 text-[#53675E] outline-none transition-[background-color,color,transform] duration-150 hover:bg-[#F0EADF] hover:text-[#123D2F] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552]"
+                    className="group flex h-11 items-center gap-2 rounded-[16px] px-3 text-[#53675E] outline-none transition-[background-color,color,transform] duration-150 hover:bg-[#F3EFE4] hover:text-[#123D2F] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552]"
                     aria-label="Search summaries"
                   >
                     <Search className="h-4 w-4" aria-hidden="true" />
@@ -652,7 +651,7 @@ const Header: React.FC = () => {
                   }}
                   className={`relative hidden h-11 items-center rounded-[16px] border p-1 font-nav backdrop-blur-sm transition-[background-color,border-color,box-shadow,transform] duration-300 ease-out lg:flex ${
                     isAuthCapsuleHovered
-                      ? '-translate-y-0.5 border-[rgba(196,149,82,0.45)] bg-[#F4EFE6] shadow-[0_4px_16px_rgba(18,61,47,0.08)]'
+                      ? '-translate-y-0.5 border-[rgba(196,149,82,0.45)] bg-[#F3EFE4] shadow-[0_4px_16px_rgba(18,61,47,0.08)]'
                       : 'border-[rgba(18,61,47,0.08)] bg-white/50 shadow-[0_1px_2px_rgba(9,37,28,0.03)]'
                   }`}
                   aria-label="Account access"
@@ -682,7 +681,7 @@ const Header: React.FC = () => {
                   >
                     <NavLink
                       to="/signup"
-                      className="flex h-9 whitespace-nowrap items-center justify-center rounded-[12px] bg-[#123D2F]/[0.08] px-3 font-nav text-[13px] font-semibold tracking-[-0.01em] text-[#123D2F] outline-none transition-[background-color,color,transform,box-shadow] duration-200 hover:bg-[#123D2F] hover:text-[#FBF8F1] hover:shadow-[0_2px_6px_rgba(9,37,28,0.18)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552]"
+                      className="flex h-9 whitespace-nowrap items-center justify-center rounded-[12px] bg-[#123D2F]/[0.08] px-3 font-nav text-[13px] font-semibold tracking-[-0.01em] text-[#123D2F] outline-none transition-[background-color,color,transform,box-shadow] duration-200 hover:bg-[#123D2F] hover:text-[#FAF8F3] hover:shadow-[0_2px_6px_rgba(9,37,28,0.18)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552]"
                     >
                       <span>{t('signup')}</span>
                     </NavLink>
@@ -692,7 +691,7 @@ const Header: React.FC = () => {
 
               <Link
                 to="/summaries"
-                className="group relative hidden h-11 items-center gap-2 overflow-hidden rounded-[16px] bg-[#123D2F] pl-4 pr-3.5 font-nav text-xs font-bold text-[#FBF8F1] shadow-[0_1px_2px_rgba(9,37,28,0.12),0_8px_20px_rgba(9,37,28,0.16)] outline-none transition-[background-color,box-shadow,transform] duration-150 ease-out hover:bg-[#0D3327] hover:shadow-[0_1px_2px_rgba(9,37,28,0.14),0_12px_26px_rgba(9,37,28,0.22)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF8F1] sm:flex"
+                className="group relative hidden h-11 items-center gap-2 overflow-hidden rounded-[16px] bg-[#123D2F] pl-4 pr-3.5 font-nav text-xs font-bold text-[#FAF8F3] shadow-[0_1px_2px_rgba(9,37,28,0.12),0_8px_20px_rgba(9,37,28,0.16)] outline-none transition-[background-color,box-shadow,transform] duration-150 ease-out hover:bg-[#0D3327] hover:shadow-[0_1px_2px_rgba(9,37,28,0.14),0_12px_26px_rgba(9,37,28,0.22)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F3] sm:flex"
               >
                 <span className="absolute inset-y-0 left-0 w-1 bg-[#C49552]" aria-hidden="true" />
                 <span>Explore library</span>
@@ -712,7 +711,7 @@ const Header: React.FC = () => {
                   setActiveMegaMenu(null);
                   setIsMenuOpen((current) => !current);
                 }}
-                className="relative flex h-11 w-11 items-center justify-center rounded-[16px] bg-[#F0EADF] text-[#123D2F] shadow-[0_0_0_1px_rgba(18,61,47,0.07)] outline-none transition-[background-color,transform] duration-150 hover:bg-[#E8DFD0] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552] lg:hidden"
+                className="relative flex h-11 w-11 items-center justify-center rounded-[16px] bg-[#F3EFE4] text-[#123D2F] shadow-[0_0_0_1px_rgba(18,61,47,0.07)] outline-none transition-[background-color,transform] duration-150 hover:bg-[#E8DFD0] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552] lg:hidden"
                 aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-navigation"
@@ -746,18 +745,18 @@ const Header: React.FC = () => {
                 exit={{ opacity: 0, y: -8, scale: 0.99, filter: 'blur(4px)' }}
                 style={{ x: '-50%' }}
                 transition={{ ...menuTransition, duration: animationDuration ?? menuTransition.duration }}
-                className="absolute left-1/2 top-[calc(100%+10px)] hidden w-[min(1020px,calc(100vw-32px))] overflow-hidden rounded-[28px] bg-[#FBF8F1] p-2 text-[#123D2F] shadow-[0_0_0_1px_rgba(18,61,47,0.11),0_2px_5px_rgba(9,37,28,0.05),0_28px_70px_rgba(9,37,28,0.18)] lg:block"
+                className="absolute left-1/2 top-[calc(100%+10px)] hidden w-[min(1020px,calc(100vw-32px))] overflow-hidden rounded-[28px] bg-[#FAF8F3] p-2 text-[#123D2F] shadow-[0_0_0_1px_rgba(18,61,47,0.11),0_2px_5px_rgba(9,37,28,0.05),0_28px_70px_rgba(9,37,28,0.18)] lg:block"
                 onMouseEnter={clearMenuCloseTimer}
                 onMouseLeave={scheduleMenuClose}
               >
                 <div className="grid grid-cols-[1.45fr_0.75fr] gap-2">
-                  <div className="rounded-[20px] bg-[#F1EBDD] p-6">
+                  <div className="rounded-[20px] bg-[#F3EFE4] p-6">
                     <div className="mb-5 flex items-end justify-between gap-6 border-b border-[#123D2F]/10 pb-4">
                       <div>
                         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#715B38]">
                           Index {activeMenu.number} · {activeMenu.eyebrow}
                         </p>
-                        <p className="mt-2 max-w-md font-['Bricolage_Grotesque'] text-[22px] font-semibold leading-[1.08] tracking-[-0.04em] text-[#09251C]">
+                        <p className="mt-2 max-w-md font-serif text-[23px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#09251C]">
                           {activeMenu.headline}
                         </p>
                       </div>
@@ -772,9 +771,9 @@ const Header: React.FC = () => {
                             key={item.to}
                             to={item.to}
                             onClick={closeMenus}
-                            className="group flex min-h-[86px] gap-3 rounded-[16px] p-3 outline-none transition-[background-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-px hover:bg-[#FBF8F1] hover:shadow-[0_0_0_1px_rgba(18,61,47,0.07),0_5px_12px_rgba(9,37,28,0.06)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552]"
+                            className="group flex min-h-[86px] gap-3 rounded-[16px] p-3 outline-none transition-[background-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-px hover:bg-[#FAF8F3] hover:shadow-[0_0_0_1px_rgba(18,61,47,0.07),0_5px_12px_rgba(9,37,28,0.06)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552]"
                           >
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#DDE7DF] text-[#1E5A45] shadow-[inset_0_0_0_1px_rgba(18,61,47,0.06)] transition-[background-color,color,transform] duration-200 group-hover:-rotate-2 group-hover:bg-[#123D2F] group-hover:text-[#FBF8F1]">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#DDE7DF] text-[#1E5A45] shadow-[inset_0_0_0_1px_rgba(18,61,47,0.06)] transition-[background-color,color,transform] duration-200 group-hover:-rotate-2 group-hover:bg-[#123D2F] group-hover:text-[#FAF8F3]">
                               <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                             </span>
                             <span className="min-w-0 pt-0.5">
@@ -790,7 +789,7 @@ const Header: React.FC = () => {
                   <Link
                     to={activeMenu.feature.to}
                     onClick={closeMenus}
-                    className="group relative flex min-h-[310px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#123D2F] p-5 text-[#FBF8F1] outline-none transition-[background-color,transform] duration-200 ease-out hover:-translate-y-px hover:bg-[#0D3327] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF8F1]"
+                    className="group relative flex min-h-[310px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#123D2F] p-5 text-[#FAF8F3] outline-none transition-[background-color,transform] duration-200 ease-out hover:-translate-y-px hover:bg-[#0D3327] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F3]"
                   >
                     <div className="absolute -right-16 -top-20 h-52 w-52 rounded-full bg-[#C49552]/20 blur-3xl" aria-hidden="true" />
                     <div className="relative flex items-center justify-between">
@@ -806,12 +805,12 @@ const Header: React.FC = () => {
                         loading="lazy"
                       />
                       <div>
-                        <p className="font-['Bricolage_Grotesque'] text-lg font-semibold leading-tight tracking-[-0.035em]">{activeMenu.feature.title}</p>
+                        <p className="font-display text-lg font-bold leading-tight tracking-[-0.025em]">{activeMenu.feature.title}</p>
                         <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C7D2CB]">{activeMenu.feature.author}</p>
                       </div>
                     </div>
 
-                    <blockquote className="relative border-t border-[#FBF8F1]/15 pt-4 font-serif text-[15px] italic leading-[1.45] text-[#F3E9D8]">
+                    <blockquote className="relative border-t border-[#FAF8F3]/15 pt-4 font-serif text-[15px] italic leading-[1.45] text-[#F3EFE4]">
                       “{activeMenu.feature.insight}”
                     </blockquote>
                   </Link>
@@ -834,7 +833,7 @@ const Header: React.FC = () => {
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
             transition={{ ...menuTransition, duration: animationDuration ?? menuTransition.duration }}
-            className="reading-ribbon-grain fixed inset-0 z-[90] flex flex-col overflow-hidden bg-[#FBF8F1] text-[#123D2F] lg:hidden"
+            className="reading-ribbon-grain fixed inset-0 z-[90] flex flex-col overflow-hidden bg-[#FAF8F3] text-[#123D2F] lg:hidden"
           >
             <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#123D2F]/10 px-4 sm:h-[84px] sm:px-6">
               <Link
@@ -843,10 +842,10 @@ const Header: React.FC = () => {
                 onClick={closeMenus}
                 aria-label="Ta7leel home"
               >
-                <img
-                  src="/images/ta7leel-navbar-logo-mind-leaf.png"
-                  alt=""
-                  className="h-10 w-auto object-contain transition-[filter,transform] duration-200 group-hover:scale-[1.025] group-hover:drop-shadow-[0_5px_8px_rgba(9,37,28,0.12)] sm:h-11"
+                <Ta7leelLogo
+                  variant="light"
+                  size="md"
+                  className="transition-[filter,transform] duration-200 group-hover:scale-[1.02]"
                 />
               </Link>
 
@@ -854,14 +853,14 @@ const Header: React.FC = () => {
                 ref={mobileCloseButtonRef}
                 type="button"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex h-11 w-11 items-center justify-center rounded-[16px] bg-[#F0EADF] text-[#123D2F] outline-none transition-[background-color,transform] duration-150 hover:bg-[#E8DFD0] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552]"
+                className="flex h-11 w-11 items-center justify-center rounded-[16px] bg-[#F3EFE4] text-[#123D2F] outline-none transition-[background-color,transform] duration-150 hover:bg-[#E8DFD0] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552]"
                 aria-label="Close menu"
               >
                 <X className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#123D2F] px-4 pb-10 pt-5 text-[#FBF8F1] sm:px-6">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#123D2F] px-4 pb-10 pt-5 text-[#FAF8F3] sm:px-6">
               <motion.div
                 initial="closed"
                 animate="open"
@@ -922,7 +921,7 @@ const Header: React.FC = () => {
                         transition={{ ...menuTransition, duration: animationDuration ?? menuTransition.duration }}
                         aria-labelledby={`mobile-group-${key}`}
                       >
-                        <div className="mb-2.5 flex items-center gap-2 border-b border-[#FBF8F1]/15 pb-2">
+                        <div className="mb-2.5 flex items-center gap-2 border-b border-[#FAF8F3]/15 pb-2">
                           <span className="font-serif text-xs italic text-[#E3BE7D]">{group.number}</span>
                           <h2 id={`mobile-group-${key}`} className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#CAD8D0]">
                             {group.label}
@@ -939,12 +938,12 @@ const Header: React.FC = () => {
                                 className={({ isActive }) =>
                                   `group flex min-h-12 items-center gap-3 rounded-[16px] px-3 py-2 text-sm font-semibold outline-none transition-[background-color,color,transform] duration-150 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#C49552] ${
                                     isActive
-                                      ? 'bg-[#FBF8F1]/14 text-[#FBF8F1] shadow-[inset_0_0_0_1px_rgba(251,248,241,0.08)]'
-                                      : 'text-[#D9E3DD] hover:bg-[#FBF8F1]/10 hover:text-white'
+                                      ? 'bg-[#FAF8F3]/14 text-[#FAF8F3] shadow-[inset_0_0_0_1px_rgba(250,248,243,0.08)]'
+                                      : 'text-[#D9E3DD] hover:bg-[#FAF8F3]/10 hover:text-white'
                                   }`
                                 }
                               >
-                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#FBF8F1]/10 text-[#E3BE7D] shadow-[inset_0_0_0_1px_rgba(251,248,241,0.08)] transition-[background-color,color,transform] duration-150 group-hover:-rotate-2 group-hover:bg-[#FBF8F1] group-hover:text-[#123D2F]">
+                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#FAF8F3]/10 text-[#E3BE7D] shadow-[inset_0_0_0_1px_rgba(250,248,243,0.08)] transition-[background-color,color,transform] duration-150 group-hover:-rotate-2 group-hover:bg-[#FAF8F3] group-hover:text-[#123D2F]">
                                   <Icon className="h-4 w-4" aria-hidden="true" />
                                 </span>
                                 <span>{item.label}</span>
@@ -963,17 +962,17 @@ const Header: React.FC = () => {
                     open: { opacity: 1, y: 0, filter: 'blur(0px)' },
                   }}
                   transition={{ ...menuTransition, duration: animationDuration ?? menuTransition.duration }}
-                  className="mt-8 rounded-[24px] bg-[#09291F] p-2 shadow-[0_14px_34px_rgba(4,18,13,0.24)] ring-1 ring-inset ring-[#FBF8F1]/10"
+                  className="mt-8 rounded-[24px] bg-[#09291F] p-2 shadow-[0_14px_34px_rgba(4,18,13,0.24)] ring-1 ring-inset ring-[#FAF8F3]/10"
                 >
-                  <div className="flex flex-col gap-2 rounded-[16px] border border-[#FBF8F1]/10 p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-2 rounded-[16px] border border-[#FAF8F3]/10 p-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="px-1 py-1">
                       <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#E3BE7D]">Your next ten minutes</p>
-                      <p className="mt-1 font-['Bricolage_Grotesque'] text-lg font-semibold tracking-[-0.035em] text-[#FBF8F1]">Carry one useful idea forward.</p>
+                      <p className="mt-1 font-serif text-lg font-semibold tracking-[-0.02em] text-[#FAF8F3]">Carry one useful idea forward.</p>
                     </div>
                     <Link
                       to="/summaries"
                       onClick={closeMenus}
-                      className="flex h-11 shrink-0 items-center justify-center gap-2 rounded-[14px] bg-[#FBF8F1] pl-4 pr-3.5 text-xs font-bold text-[#123D2F] outline-none transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#E3BE7D]"
+                      className="flex h-11 shrink-0 items-center justify-center gap-2 rounded-[14px] bg-[#FAF8F3] pl-4 pr-3.5 text-xs font-bold text-[#123D2F] outline-none transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#E3BE7D]"
                     >
                       Explore library
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -995,7 +994,7 @@ const Header: React.FC = () => {
                         <NavLink
                           to="/profile"
                           onClick={closeMenus}
-                          className="flex min-h-11 items-center rounded-[14px] px-3 text-xs font-semibold text-[#D4E0D8] outline-none transition-[background-color,color,transform] duration-150 hover:bg-[#FBF8F1]/10 hover:text-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#E3BE7D]"
+                          className="flex min-h-11 items-center rounded-[14px] px-3 text-xs font-semibold text-[#D4E0D8] outline-none transition-[background-color,color,transform] duration-150 hover:bg-[#FAF8F3]/10 hover:text-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#E3BE7D]"
                         >
                           My profile
                         </NavLink>
@@ -1018,14 +1017,14 @@ const Header: React.FC = () => {
                         <NavLink
                           to="/login"
                           onClick={closeMenus}
-                          className="flex min-h-11 items-center rounded-[14px] px-3 text-xs font-semibold text-[#D4E0D8] outline-none transition-[background-color,color,transform] duration-150 hover:bg-[#FBF8F1]/10 hover:text-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#E3BE7D]"
+                          className="flex min-h-11 items-center rounded-[14px] px-3 text-xs font-semibold text-[#D4E0D8] outline-none transition-[background-color,color,transform] duration-150 hover:bg-[#FAF8F3]/10 hover:text-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#E3BE7D]"
                         >
                           {t('login')}
                         </NavLink>
                         <NavLink
                           to="/signup"
                           onClick={closeMenus}
-                          className="flex min-h-11 items-center rounded-[14px] px-3 text-xs font-semibold text-[#FBF8F1] outline-none transition-[background-color,transform] duration-150 hover:bg-[#FBF8F1]/10 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#E3BE7D]"
+                          className="flex min-h-11 items-center rounded-[14px] px-3 text-xs font-semibold text-[#FAF8F3] outline-none transition-[background-color,transform] duration-150 hover:bg-[#FAF8F3]/10 active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#E3BE7D]"
                         >
                           {t('signup')}
                         </NavLink>
@@ -1036,7 +1035,7 @@ const Header: React.FC = () => {
                     href="https://ko-fi.com/ta7leel"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center gap-2 rounded-[14px] px-3 text-xs font-semibold text-[#D4E0D8] outline-none transition-[background-color,color,transform] duration-150 hover:bg-[#FBF8F1]/10 hover:text-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#E3BE7D]"
+                    className="flex min-h-11 items-center gap-2 rounded-[14px] px-3 text-xs font-semibold text-[#D4E0D8] outline-none transition-[background-color,color,transform] duration-150 hover:bg-[#FAF8F3]/10 hover:text-white active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[#E3BE7D]"
                   >
                     <Coffee className="h-4 w-4 text-[#9A6D35]" aria-hidden="true" />
                     Support Ta7leel
